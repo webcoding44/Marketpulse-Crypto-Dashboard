@@ -1,12 +1,8 @@
 <div align="center">
 
-<img src="./public/screenshots/overview.png" alt="MarketPulse Dashboard" width="100%" />
-
 # 📈 MarketPulse
 
-### A modern, fully dynamic cryptocurrency market dashboard
-
-Track global market data, trending coins, DeFi, NFTs, exchanges and more, all in one sleek dark-themed interface.
+![logo](./marketpulse.png)
 
 [![Next.js](https://img.shields.io/badge/Next.js-black?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
@@ -14,7 +10,9 @@ Track global market data, trending coins, DeFi, NFTs, exchanges and more, all in
 [![CoinGecko](https://img.shields.io/badge/CoinGecko_API-8DC63F?style=for-the-badge&logo=coingecko&logoColor=white)](https://www.coingecko.com/en/api)
 [![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
 
-[🚀 Live Demo](https://your-demo-link.vercel.app) · [🐛 Report Bug](https://github.com/your-username/marketpulse/issues) · [✨ Request Feature](https://github.com/your-username/marketpulse/issues)
+### A modern, fully dynamic cryptocurrency market dashboard
+
+Track global market data, trending coins, DeFi, NFTs, exchanges and more, all in one sleek dark-themed interface.
 
 </div>
 
@@ -26,15 +24,6 @@ Track global market data, trending coins, DeFi, NFTs, exchanges and more, all in
 
 The goal of this project is to showcase a production-style dashboard UI with clean architecture, smooth UX and real-world API integration.
 
----
-
-## 🖼️ Preview
-
-| Market Overview | Global Market Cap Chart |
-| :---: | :---: |
-| ![Overview](./public/screenshots/overview.png) | ![Chart](./public/screenshots/chart.png) |
-
----
 
 ## 🔥 Features
 
@@ -93,8 +82,27 @@ npm install
 Create a `.env.local` file in the root of the project:
 
 ```env
-COINGECKO_API_KEY=your_api_key_here
-NEXT_PUBLIC_COINGECKO_BASE_URL=https://api.coingecko.com/api/v3
+DATA_BASE_URL=
+
+# S3-compatible storage. Generate a credential to fill in the key ID + secret.
+
+AWS_ENDPOINT_URL_S3=
+AWS_ACCESS_KEY_ID=
+AWS_SECRET_ACCESS_KEY=
+AWS_REGION=
+DATABASE_URL=""
+DATABASE_URL_UNPOOLED=""
+NEON_BRANCH=
+NEON_BRANCH_ID=
+NEON_AUTH_BASE_URL=
+NEON_AUTH_JWKS_URL=
+NEON_FUNCTION_HOST_SUFFIX=
+
+NEON_AUTH_COOKIE_SECRET=
+
+
+COINGECKO_API_KEY=
+NEXT_PUBLIC_COINGECKO_BASE_URL=
 ```
 
 > 🔑 Get your free API key from the [CoinGecko Developer Dashboard](https://www.coingecko.com/en/developers/dashboard).
@@ -115,70 +123,3 @@ npm start
 ```
 
 ---
-
-## 📁 Project Structure
-
-```bash
-marketpulse/
-├── app/                # Routes & pages (Next.js App Router)
-├── components/         # Reusable UI components (cards, charts, sidebar...)
-├── lib/                # API helpers & utilities
-├── public/             # Static assets & screenshots
-├── styles/             # Global styles
-└── ...
-```
-
-> Update this section to match your actual folder structure.
-
----
-
-## 🗺️ Roadmap
-
-- [ ] Watchlist & favorites
-- [ ] Light / Dark theme toggle
-- [ ] Portfolio tracker
-- [ ] Price alerts
-- [ ] Multi-currency support
-- [ ] Multi-language support (i18n)
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome!
-
-1. Fork the project
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m "Add amazing feature"`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
----
-
-## 📄 License
-
-Distributed under the **MIT License**. See `LICENSE` for more information.
-
----
-
-## 🙌 Acknowledgements
-
-- [CoinGecko](https://www.coingecko.com/) for the market data API
-- [Next.js](https://nextjs.org/) & [Tailwind CSS](https://tailwindcss.com/)
-- [Shields.io](https://shields.io/) for badges
-
----
-
-<div align="center">
-
-### 👨‍💻 Author
-
-**Your Name**
-
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/your-username)
-[![Portfolio](https://img.shields.io/badge/Portfolio-6366F1?style=for-the-badge&logo=vercel&logoColor=white)](https://your-portfolio.com)
-[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:your-email@gmail.com)
-
-⭐ If you like this project, give it a star!
-
-</div>

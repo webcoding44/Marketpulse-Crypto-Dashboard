@@ -60,13 +60,13 @@ export function DataTable<T>({ columns, rows, rowKey, pageSize, minWidth = 900, 
   const offset = pageSize ? (current - 1) * pageSize : 0;
 
   const toggle = (key: string) =>
-    setSort((s) => (s?.key === key ? (s.dir === "desc" ? { key, dir: "asc" } : undefined) : { key, dir: "desc" }));
+    setSort((s) => (s?.key === key ? (s.dir === "asc" ? { key, dir: "desc" } : undefined) : { key, dir: "asc" }));
 
   return (
     <div className={cn(!bare && "overflow-hidden")}>
-      <div className="max-h-[70vh] overflow-auto overscroll-contain">
-        <table className="w-full border-separate border-spacing-0 text-[13px]" style={{ minWidth }}>
-          <thead className="sticky top-0 z-20">
+      <div role="region" aria-label="Scrollable data table" tabIndex={0} className="overflow-x-auto overscroll-x-contain focus-visible:outline-offset-[-2px]">
+        <table className="mp-data-table w-full border-separate border-spacing-0 text-[13px]" style={{ minWidth }}>
+          <thead>
             <tr className="bg-soft/70">
               {columns.map((c) => {
                 const on = sort?.key === c.key;
@@ -76,7 +76,7 @@ export function DataTable<T>({ columns, rows, rowKey, pageSize, minWidth = 900, 
                     scope="col"
                     aria-sort={on ? (sort?.dir === "asc" ? "ascending" : "descending") : undefined}
                     className={cn(
-                      "whitespace-nowrap border-y border-line px-4 py-3 text-[10px] font-semibold uppercase tracking-[.08em] text-muted first:pl-5 last:pr-5",
+                      "whitespace-nowrap border-y border-line px-4 py-3 text-[11px] font-semibold uppercase tracking-[.07em] text-muted first:pl-5 last:pr-5",
                       ALIGN[c.align ?? "left"],
                       c.sticky && "sticky left-0 z-30 bg-soft",
                       c.hideOnMobile && "hidden md:table-cell",
@@ -85,7 +85,7 @@ export function DataTable<T>({ columns, rows, rowKey, pageSize, minWidth = 900, 
                     style={c.sticky ? { left: c.stickyLeft ?? 0 } : undefined}
                   >
                     {c.sort ? (
-                      <button type="button" onClick={() => toggle(c.key)} className={cn("inline-flex items-center gap-1 transition-colors hover:text-ink", on && "text-ink", c.align === "right" && "flex-row-reverse")}>
+                      <button type="button" onClick={() => toggle(c.key)} className={cn("inline-flex min-h-8 items-center gap-1 transition-colors hover:text-ink", on && "text-ink", c.align === "right" && "flex-row-reverse")}>
                         {c.header}
                         {on ? sort?.dir === "asc" ? <ArrowUp className="size-3" /> : <ArrowDown className="size-3" /> : <ArrowUpDown className="size-3 opacity-60" />}
                       </button>

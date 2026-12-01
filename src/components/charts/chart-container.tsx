@@ -62,7 +62,7 @@ export function ChartContainer({
 
   return (
     <ChartControlsProvider value={{ timeframe, kind, setKind, crosshairEnabled, setCrosshairEnabled }}>
-    <Card className={cn("flex flex-col", className)}>
+    <Card className={cn("flex flex-col transition-[border-color,box-shadow] duration-200 hover:border-border-default hover:shadow-pop", className)}>
       <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-5">
         <div className="flex min-w-0 items-center gap-3">
           {icon}

@@ -42,6 +42,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <UserPreferencesProvider>
     <div className="min-h-screen">
+      <a href="#main-content" className="skip-link">Skip to main content</a>
       {/* Desktop sidebar */}
       <aside className={`sidebar-frame fixed inset-y-0 left-0 z-40 hidden border-r transition-[width] duration-200 md:block ${sidebarCollapsed ? "w-[76px]" : "w-[76px] xl:w-[272px]"}`}>
         <Suspense fallback={null}><Sidebar collapsed={sidebarCollapsed} onToggleCollapse={toggleSidebar} /></Suspense>
@@ -57,11 +58,11 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <div className={`app-canvas flex min-h-screen min-w-0 flex-col transition-[padding] duration-200 ${sidebarCollapsed ? "md:pl-[76px]" : "md:pl-[76px] xl:pl-[272px]"}`}>
         <Header onMenu={() => setOpen(true)} />
-        <main className="mx-auto w-full min-w-0 max-w-[1440px] flex-1 space-y-6 px-4 py-6 sm:px-6 lg:px-8">
+        <main id="main-content" tabIndex={-1} className="mx-auto w-full min-w-0 max-w-[1600px] flex-none space-y-5 px-4 py-5 sm:px-6 lg:px-8 2xl:px-10">
           <Suspense fallback={null}><SectionTabs /></Suspense>
           {children}
         </main>
-        <footer className="border-t border-line/70 px-4 py-5 text-center text-xs text-muted sm:px-6 lg:px-8">
+        <footer className="border-t border-line/70 px-4 py-5 text-center text-xs leading-5 text-muted sm:px-6 lg:px-8">
           © 2026 MarketPulse{process.env.NODE_ENV !== "production" && " · Preview environment; some sections use sample data."}
         </footer>
       </div>

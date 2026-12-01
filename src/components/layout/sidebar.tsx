@@ -32,7 +32,7 @@ export function Sidebar({ onNavigate, onClose, collapsed = false, onToggleCollap
           {collapsed ? <PanelLeftOpen className="size-3.5" /> : <PanelLeftClose className="size-4" />}
         </button>}
         {onClose && (
-          <button type="button" onClick={onClose} aria-label="Close menu" className="rounded-lg p-2 text-slate-300 transition-colors hover:bg-white/10 hover:text-white lg:hidden">
+          <button type="button" onClick={onClose} aria-label="Close menu" className="inline-flex size-11 items-center justify-center rounded-lg text-muted transition-colors hover:bg-soft hover:text-ink lg:hidden">
             <X className="size-5" />
           </button>
         )}
