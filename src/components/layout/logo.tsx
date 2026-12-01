@@ -15,13 +15,13 @@ export function LogoMark({ size = 36 }: { size?: number }) {
   );
 }
 
-export function Logo() {
+export function Logo({ compact = false }: { compact?: boolean }) {
   return (
-    <Link href="/dashboard" className="flex items-center gap-2.5" aria-label="MarketPulse home">
+    <Link href="/dashboard" className="flex items-center gap-2.5" aria-label="MarketPulse home" title={compact ? "MarketPulse" : undefined}>
       <LogoMark />
-      <span className="text-[17px] font-bold tracking-tight text-ink">
+      {!compact && <span className="text-[17px] font-bold tracking-tight text-ink">
         Market<span className="text-primary">Pulse</span>
-      </span>
+      </span>}
     </Link>
   );
 }

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { ChevronDown, X } from "lucide-react";
+import { ChevronDown, PanelLeftClose, PanelLeftOpen, X } from "lucide-react";
 import { NAV_GROUPS, NAV_TOP, findGroup, isLeafActive } from "@/lib/navigation/nav";
 import { cn } from "@/lib/utils";
 import { Logo } from "./logo";
@@ -16,7 +16,7 @@ function SectionLabel({ children }: { children: string }) {
 
 const linkBase = "sidebar-nav-link group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium";
 
-export function Sidebar({ onNavigate, onClose }: { onNavigate?: () => void; onClose?: () => void }) {
+export function Sidebar({ onNavigate, onClose, collapsed = false, onToggleCollapse }: { onNavigate?: () => void; onClose?: () => void; collapsed?: boolean; onToggleCollapse?: () => void }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const activeGroup = findGroup(pathname);
@@ -25,9 +25,12 @@ export function Sidebar({ onNavigate, onClose }: { onNavigate?: () => void; onCl
   const isOpen = (id: string) => overrides[id] ?? activeGroup?.id === id;
 
   return (
-    <div className="sidebar-surface flex h-full flex-col">
-      <div className="sidebar-brand flex h-[76px] shrink-0 items-center justify-between px-5">
-        <Logo />
+    <div className={cn("sidebar-surface sidebar-adaptive flex h-full flex-col", collapsed && "sidebar-collapsed")}>
+      <div className={`sidebar-brand relative flex h-[76px] shrink-0 items-center ${collapsed ? "justify-center px-2" : "justify-between px-5"}`}>
+        <Logo compact={collapsed} />
+        {onToggleCollapse && <button type="button" onClick={onToggleCollapse} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} title={collapsed ? "Expand sidebar" : "Collapse sidebar"} className={`sidebar-chevron hidden size-8 items-center justify-center rounded-lg md:flex ${collapsed ? "absolute right-1 top-1 size-6" : ""}`}>
+          {collapsed ? <PanelLeftOpen className="size-3.5" /> : <PanelLeftClose className="size-4" />}
+        </button>}
         {onClose && (
           <button type="button" onClick={onClose} aria-label="Close menu" className="rounded-lg p-2 text-slate-300 transition-colors hover:bg-white/10 hover:text-white lg:hidden">
             <X className="size-5" />
@@ -37,7 +40,7 @@ export function Sidebar({ onNavigate, onClose }: { onNavigate?: () => void; onCl
 
       <nav aria-label="Primary" className="flex-1 overflow-y-auto px-3 pb-4">
         {/* <SectionLabel>Main Menu</SectionLabel> */}
-        <ul className="space-y-1">
+        <ul className={`space-y-1 ${collapsed ? "pt-2" : ""}`}>
           {NAV_TOP.map((item) => {
             const on = pathname === item.href;
             return (
@@ -46,17 +49,18 @@ export function Sidebar({ onNavigate, onClose }: { onNavigate?: () => void; onCl
                   href={item.href}
                   onClick={onNavigate}
                   aria-current={on ? "page" : undefined}
-                  className={cn(linkBase, on && "sidebar-nav-link-active font-semibold")}
+                  title={item.label}
+                  className={cn(linkBase, collapsed && "justify-center px-0", on && "sidebar-nav-link-active font-semibold")}
                 >
                   <item.icon className="sidebar-nav-icon size-[18px] shrink-0" />
-                  {item.label}
+                  <span className={collapsed ? "hidden" : "sidebar-link-label"}>{item.label}</span>
                 </Link>
               </li>
             );
           })}
         </ul>
 
-        <SectionLabel>Explore</SectionLabel>
+        {!collapsed && <SectionLabel>Explore</SectionLabel>}
         <ul className="space-y-1">
           {NAV_GROUPS.map((g) => {
             const open = isOpen(g.id);
@@ -69,12 +73,13 @@ export function Sidebar({ onNavigate, onClose }: { onNavigate?: () => void; onCl
                     href={g.href}
                     onClick={onNavigate}
                     aria-current={parentActive ? "page" : undefined}
-                    className={cn(linkBase, "min-w-0 flex-1", parentActive && "sidebar-nav-link-active font-semibold")}
+                    title={g.label}
+                    className={cn(linkBase, "min-w-0 flex-1", collapsed && "justify-center px-0", parentActive && "sidebar-nav-link-active font-semibold")}
                   >
                     <g.icon className="sidebar-nav-icon size-[18px] shrink-0" />
-                    <span className="truncate text-left">{g.label}</span>
+                    {!collapsed && <span className="truncate text-left">{g.label}</span>}
                   </Link>
-                  {g.children.length > 0 && <button
+                  {!collapsed && g.children.length > 0 && <button
                     type="button"
                     aria-label={`${open ? "Collapse" : "Expand"} ${g.label} menu`}
                     aria-expanded={open}
@@ -85,7 +90,7 @@ export function Sidebar({ onNavigate, onClose }: { onNavigate?: () => void; onCl
                     <ChevronDown className={cn("size-4 transition-transform duration-300", open && "rotate-180")} />
                   </button>}
                 </div>
-                {g.children.length > 0 && <div className={cn("grid transition-[grid-template-rows,opacity] duration-200 ease-out", open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
+                {!collapsed && g.children.length > 0 && <div className={cn("grid transition-[grid-template-rows,opacity] duration-200 ease-out", open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
                   <div className="overflow-hidden">
                   <ul id={`nav-${g.id}`} className="sidebar-subnav ml-[21px] mt-1 space-y-0.5 border-l pl-3">
                     {g.children.map((c) => {
@@ -117,8 +122,8 @@ export function Sidebar({ onNavigate, onClose }: { onNavigate?: () => void; onCl
 
       </nav>
 
-      <div className="sidebar-account-area shrink-0 border-t p-3">
-        <SidebarProfile />
+      <div className={`sidebar-account-area shrink-0 border-t ${collapsed ? "p-2" : "p-3"}`}>
+        <SidebarProfile collapsed={collapsed} />
       </div>
     </div>
   );

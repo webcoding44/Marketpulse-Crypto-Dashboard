@@ -50,7 +50,7 @@ function uploadAvatar(file: File, onProgress: (progress: number) => void) {
   });
 }
 
-export function SidebarProfile() {
+export function SidebarProfile({ collapsed = false }: { collapsed?: boolean }) {
   const router = useRouter();
   const { data, isPending, refetch } = authClient.useSession();
   const [signingOut, setSigningOut] = useState(false);
@@ -72,15 +72,15 @@ export function SidebarProfile() {
 
   if (isPending) {
     return (
-      <div className="sidebar-profile-card flex items-center gap-3 rounded-xl border p-3" aria-label="Loading account">
-        <span className="cv-skeleton size-10 shrink-0 rounded-full" />
-        <span className="min-w-0 flex-1 space-y-2"><span className="cv-skeleton block h-3 w-28 rounded" /><span className="cv-skeleton block h-2.5 w-36 rounded" /></span>
+      <div className={`sidebar-profile-card flex items-center gap-3 rounded-xl border p-2.5 ${collapsed ? "justify-center" : ""}`} aria-label="Loading account">
+        <span className="cv-skeleton size-9 shrink-0 rounded-full" />
+        {!collapsed && <span className="min-w-0 flex-1 space-y-2"><span className="cv-skeleton block h-3 w-28 rounded" /><span className="cv-skeleton block h-2.5 w-36 rounded" /></span>}
       </div>
     );
   }
 
   if (!user) {
-    return <Link href="/auth/sign-in" className="sidebar-profile-card flex items-center gap-3 rounded-xl border p-3 text-[13px] font-medium"><UserRound className="size-5" />Sign in</Link>;
+    return <Link href="/auth/sign-in" title={collapsed ? "Sign in" : undefined} className={`sidebar-profile-card flex items-center gap-3 rounded-xl border p-2.5 text-[13px] font-medium ${collapsed ? "justify-center" : ""}`}><UserRound className="size-5" />{!collapsed && <span className="sidebar-profile-name">Sign in</span>}</Link>;
   }
 
   const name = displayName(user.name, user.email);
@@ -92,15 +92,16 @@ export function SidebarProfile() {
         side="top"
         interactive
         width="w-80 max-w-[calc(100vw-1.5rem)] max-h-[85vh] overflow-y-auto"
-        triggerClassName="sidebar-profile-card flex w-full items-center gap-3 rounded-2xl border p-2.5 text-left"
+        triggerClassName={`sidebar-profile-card flex w-full items-center gap-3 rounded-xl border p-2 text-left ${collapsed ? "justify-center" : ""}`}
+        title={`${name} account settings`}
         trigger={
           <>
-            <UserAvatar name={name} email={user.email} image={user.image} className="size-10" />
-            <span className="min-w-0 flex-1 leading-tight">
+            <UserAvatar name={name} email={user.email} image={user.image} className="size-9" />
+            {!collapsed && <span className="min-w-0 flex-1 leading-tight">
               <span className="sidebar-profile-name block truncate text-[13px] font-semibold">{name}</span>
               <span className="sidebar-profile-email block truncate text-xs">{user.email}</span>
-            </span>
-            <ChevronDown className="sidebar-profile-trigger size-4 shrink-0" />
+            </span>}
+            {!collapsed && <ChevronDown className="sidebar-profile-trigger size-4 shrink-0" />}
           </>
         }
       >

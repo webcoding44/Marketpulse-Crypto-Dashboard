@@ -28,7 +28,7 @@ export function Header({ onMenu }: { onMenu: () => void }) {
 
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-line bg-app/85 px-4 backdrop-blur-md sm:px-6 lg:px-8">
-      <button type="button" onClick={onMenu} aria-label="Open navigation" className={`${iconBtn} lg:hidden`}>
+      <button type="button" onClick={onMenu} aria-label="Open navigation" className={`${iconBtn} md:hidden`}>
         <Menu className="size-[18px]" />
       </button>
       <div className="min-w-0 flex-1">
