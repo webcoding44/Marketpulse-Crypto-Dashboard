@@ -48,6 +48,7 @@ export function PoolsTable({ pools, pageSize = 8, showAge = true }: { pools: Poo
       key: "pool",
       header: "Pool",
       sticky: true,
+      stickyLeft: 40,
       sort: (p) => p.base,
       render: (p) => (
         <Link href={`/defi/pools/${p.id}`} className="flex items-center gap-3">
@@ -61,13 +62,13 @@ export function PoolsTable({ pools, pageSize = 8, showAge = true }: { pools: Poo
     },
     { key: "net", header: "Network", render: (p) => <NetworkChip name={p.network} /> },
     { key: "price", header: "Price", align: "right", sort: (p) => p.price, className: "font-semibold tabular-nums text-ink", render: (p) => formatPrice(p.price) },
-    ...(showAge ? [{ key: "age", header: "Age", align: "right", sort: (p: Pool) => p.ageH, className: "text-muted tabular-nums", render: (p: Pool) => ageLabel(p.ageH) } as Column<Pool>] : []),
+    ...(showAge ? [{ key: "age", header: "Age", align: "right", hideBelowXL: true, sort: (p: Pool) => p.ageH, className: "text-muted tabular-nums", render: (p: Pool) => ageLabel(p.ageH) } as Column<Pool>] : []),
     { key: "txns", header: "Txns 24h", align: "right", sort: (p) => p.txns, className: "tabular-nums", render: (p) => formatNumber(p.txns) },
-    { key: "c1h", header: "1h", align: "right", sort: (p) => p.c1h, render: (p) => <PriceChangeIndicator value={p.c1h} /> },
+    { key: "c1h", header: "1h", align: "right", hideOnMobile: true, sort: (p) => p.c1h, render: (p) => <PriceChangeIndicator value={p.c1h} /> },
     { key: "c24h", header: "24h", align: "right", sort: (p) => p.c24h, render: (p) => <PriceChangeIndicator value={p.c24h} /> },
     { key: "vol", header: "Volume 24h", align: "right", sort: (p) => p.volume, className: "tabular-nums text-ink", render: (p) => usdCompact(p.volume) },
-    { key: "liq", header: "Liquidity", align: "right", sort: (p) => p.liquidity, className: "tabular-nums text-ink", render: (p) => usdCompact(p.liquidity) },
-    { key: "chart", header: "Trend", align: "right", render: (p) => <SparklinePlaceholder data={p.spark} positive={p.c24h >= 0} width={88} height={30} /> },
+    { key: "liq", header: "Liquidity", align: "right", hideBelowXL: true, sort: (p) => p.liquidity, className: "tabular-nums text-ink", render: (p) => usdCompact(p.liquidity) },
+    { key: "chart", header: "Trend", align: "right", hideBelowXL: true, render: (p) => <SparklinePlaceholder data={p.spark} positive={p.c24h >= 0} width={88} height={30} /> },
   ];
   return <DataTable columns={columns} rows={pools} rowKey={(p) => p.id} pageSize={pageSize} minWidth={1100} emptyTitle="No pools match these filters" />;
 }
@@ -79,6 +80,7 @@ export function TokensTable({ tokens, pageSize = 10 }: { tokens: OnchainToken[];
       key: "token",
       header: "Token",
       sticky: true,
+      stickyLeft: 40,
       sort: (t) => t.name,
       render: (t) => (
         <Link href={`/defi/tokens/${t.id}`} className="flex items-center gap-3">
@@ -91,7 +93,7 @@ export function TokensTable({ tokens, pageSize = 10 }: { tokens: OnchainToken[];
     { key: "price", header: "Price", align: "right", sort: (t) => t.price, className: "font-semibold tabular-nums text-ink", render: (t) => formatPrice(t.price) },
     { key: "c24h", header: "24h", align: "right", sort: (t) => t.c24h, render: (t) => <PriceChangeIndicator value={t.c24h} /> },
     { key: "vol", header: "Volume 24h", align: "right", sort: (t) => t.volume, className: "tabular-nums", render: (t) => usdCompact(t.volume) },
-    { key: "liq", header: "Liquidity", align: "right", sort: (t) => t.liquidity, className: "tabular-nums", render: (t) => usdCompact(t.liquidity) },
+    { key: "liq", header: "Liquidity", align: "right", hideBelowXL: true, sort: (t) => t.liquidity, className: "tabular-nums", render: (t) => usdCompact(t.liquidity) },
     { key: "mcap", header: "Market Cap", align: "right", sort: (t) => t.mcap, className: "tabular-nums", render: (t) => usdCompact(t.mcap) },
     { key: "holders", header: "Holders", align: "right", sort: (t) => t.holders, className: "tabular-nums", render: (t) => formatNumber(t.holders) },
     { key: "chart", header: "Trend", align: "right", render: (t) => <SparklinePlaceholder data={t.spark} positive={t.c24h >= 0} width={88} height={30} /> },

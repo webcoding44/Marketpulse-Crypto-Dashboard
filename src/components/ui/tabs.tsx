@@ -40,7 +40,7 @@ export function Tabs({ items, value, defaultValue, onChange, variant = "segmente
         const btn = {
           segmented: on ? "bg-card text-ink shadow-sm" : "text-muted hover:text-ink",
           underline: on ? "border-primary text-ink" : "border-transparent text-muted hover:text-ink",
-          pill: on ? "bg-primary text-white" : "bg-card border border-line text-muted hover:text-ink",
+          pill: on ? "bg-primary-soft text-primary border border-primary/15" : "bg-card border border-line text-muted hover:text-ink",
         }[variant];
         const shape = { segmented: "rounded-lg px-3 py-1.5", underline: "-mb-px border-b-2 pb-3", pill: "rounded-full px-3.5 py-1.5" }[variant];
         return (

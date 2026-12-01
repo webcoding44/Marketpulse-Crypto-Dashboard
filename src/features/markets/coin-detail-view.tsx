@@ -161,7 +161,7 @@ export function CoinDetailView({ coin }: { coin: Coin }) {
           <CardHeader title={`About ${coin.name}`} icon={<FileText />} />
           <div className="space-y-4 p-5 text-sm leading-relaxed text-muted">
             <p>{coin.description}</p>
-            <p>Developers and institutions use {coin.name} for settlement, programmable applications and treasury exposure. Network activity, validator participation and ecosystem funding continue to grow quarter over quarter in this mock dataset.</p>
+            <p>This page brings together {coin.name} price, market metrics, and the available project context. Some network and ecosystem details are not included in the current market-data response.</p>
           </div>
         </Card>
         <Card>

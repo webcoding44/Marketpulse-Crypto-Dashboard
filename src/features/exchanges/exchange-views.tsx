@@ -122,7 +122,7 @@ export function ExchangeDetailView({ exchange: e }: { exchange: Exchange }) {
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
         <Card className="xl:col-span-2">
           <CardHeader title={`About ${e.name}`} icon={<Users />} />
-          <p className="p-5 text-sm leading-relaxed text-muted">{e.name} is a {e.type === "CEX" ? "centralized" : "decentralized"} cryptocurrency exchange headquartered in {e.country}. It offers spot trading, margin, staking and institutional services across {formatNumber(e.coins)} listed assets. This copy is placeholder content for the design prototype and will be supplied by exchange profile data later.</p>
+          <p className="p-5 text-sm leading-relaxed text-muted">{e.name} is listed as a {e.type === "CEX" ? "centralized" : "decentralized"} cryptocurrency exchange in {e.country}, tracking {formatNumber(e.coins)} assets. Detailed company profile information is not available in the exchange-list data.</p>
         </Card>
         <Card>
           <CardHeader title="Top Listed Assets" icon={<Trophy />} />

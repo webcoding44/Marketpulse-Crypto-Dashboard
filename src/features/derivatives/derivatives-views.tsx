@@ -57,6 +57,7 @@ export function DerivExchangeTable({ rows, pageSize = 8 }: { rows: DerivExchange
       key: "name",
       header: "Exchange",
       sticky: true,
+      stickyLeft: 48,
       sort: (e) => e.name,
       render: (e) => (
         <Link href={`/derivatives/exchanges/${e.id}`} className="flex items-center gap-3">
@@ -67,11 +68,11 @@ export function DerivExchangeTable({ rows, pageSize = 8 }: { rows: DerivExchange
     },
     { key: "oi", header: "Open Interest", align: "right", sort: (e) => e.oi, className: "font-semibold tabular-nums text-ink", render: (e) => usdCompact(e.oi) },
     { key: "vol", header: "24h Volume", align: "right", sort: (e) => e.volume24h, className: "tabular-nums", render: (e) => usdCompact(e.volume24h) },
-    { key: "chg", header: "Volume Δ", align: "right", sort: (e) => e.change, render: (e) => <PriceChangeIndicator value={e.change} /> },
-    { key: "fund", header: "Avg. Funding", align: "right", sort: (e) => e.funding, className: "tabular-nums", render: (e) => <span className={fundingTone(e.funding)}>{e.funding.toFixed(4)}%</span> },
-    { key: "pairs", header: "Contracts", align: "right", sort: (e) => e.pairs, className: "tabular-nums", render: (e) => formatNumber(e.pairs) },
-    { key: "ls", header: "Long / Short", render: (e) => <LongShortBar long={e.longPct} className="ml-auto max-w-[140px]" /> },
-    { key: "chart", header: "OI 7d", align: "right", render: (e) => <SparklinePlaceholder data={e.spark} positive={e.change >= 0} width={96} height={32} /> },
+    { key: "chg", header: "Volume Δ", align: "right", hideOnMobile: true, sort: (e) => e.change, render: (e) => <PriceChangeIndicator value={e.change} /> },
+    { key: "fund", header: "Avg. Funding", align: "right", hideBelowXL: true, sort: (e) => e.funding, className: "tabular-nums", render: (e) => <span className={fundingTone(e.funding)}>{e.funding.toFixed(4)}%</span> },
+    { key: "pairs", header: "Contracts", align: "right", hideBelowXL: true, sort: (e) => e.pairs, className: "tabular-nums", render: (e) => formatNumber(e.pairs) },
+    { key: "ls", header: "Long / Short", hideBelowXL: true, render: (e) => <LongShortBar long={e.longPct} className="ml-auto max-w-[140px]" /> },
+    { key: "chart", header: "OI 7d", align: "right", hideBelowXL: true, render: (e) => <SparklinePlaceholder data={e.spark} positive={e.change >= 0} width={96} height={32} /> },
     { key: "go", header: <span className="sr-only">Open</span>, align: "right", render: (e) => <Link href={`/derivatives/exchanges/${e.id}`} aria-label={`Open ${e.name}`} className="inline-flex size-8 items-center justify-center rounded-lg border border-line text-muted hover:bg-primary-soft hover:text-primary"><ArrowUpRight className="size-4" /></Link> },
   ];
   return <DataTable columns={columns} rows={rows} rowKey={(e) => e.id} pageSize={pageSize} minWidth={1100} initialSort={{ key: "rank", dir: "asc" }} />;
@@ -94,9 +95,9 @@ export function ContractsTable({ rows, pageSize = 8 }: { rows: Contract[]; pageS
     { key: "type", header: "Type", render: (c) => <StatusBadge tone={c.type === "Perpetual" ? "primary" : "accent"}>{c.type}</StatusBadge> },
     { key: "price", header: "Price", align: "right", sort: (c) => c.price, className: "font-semibold tabular-nums text-ink", render: (c) => formatPrice(c.price) },
     { key: "chg", header: "24h", align: "right", sort: (c) => c.c24h, render: (c) => <PriceChangeIndicator value={c.c24h} /> },
-    { key: "fund", header: "Funding / 8h", align: "right", sort: (c) => c.funding, className: "tabular-nums", render: (c) => (c.type === "Futures" ? <span className="text-muted">—</span> : <span className={fundingTone(c.funding)}>{c.funding.toFixed(4)}%</span>) },
-    { key: "basis", header: "Basis", align: "right", sort: (c) => c.basis, className: "tabular-nums", render: (c) => `${c.basis.toFixed(2)}%` },
-    { key: "oi", header: "Open Interest", align: "right", sort: (c) => c.oi, className: "tabular-nums", render: (c) => usdCompact(c.oi) },
+    { key: "fund", header: "Funding / 8h", align: "right", hideBelowXL: true, sort: (c) => c.funding, className: "tabular-nums", render: (c) => (c.type === "Futures" ? <span className="text-muted">—</span> : <span className={fundingTone(c.funding)}>{c.funding.toFixed(4)}%</span>) },
+    { key: "basis", header: "Basis", align: "right", hideBelowXL: true, sort: (c) => c.basis, className: "tabular-nums", render: (c) => `${c.basis.toFixed(2)}%` },
+    { key: "oi", header: "Open Interest", align: "right", hideBelowXL: true, sort: (c) => c.oi, className: "tabular-nums", render: (c) => usdCompact(c.oi) },
     { key: "vol", header: "24h Volume", align: "right", sort: (c) => c.volume, className: "tabular-nums", render: (c) => usdCompact(c.volume) },
     { key: "exp", header: "Expiry", align: "right", className: "text-muted", render: (c) => c.expiry },
   ];

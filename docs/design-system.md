@@ -66,6 +66,7 @@ The `.light` theme uses a `#F6F7FB` canvas, white primary surfaces, cool slate b
 - Display 32/40, page title 28/36, section title 20/28, subsection 16/24, body 14/20, small 12/16, and label 11/16 with uppercase tracking.
 - Surface radii use 12px by default, 8px for controls, 16px for large containers, and full rounding for avatars/pills.
 - Spacing follows a 4px rhythm; app content is capped at 1440px with 16/24/32px responsive gutters.
+- The sidebar becomes an icon rail on tablet widths (768–1279px), can be collapsed by the user, and becomes a drawer on small screens.
 - Transitions use 150–200ms ease-out; reduced-motion preferences disable animation and transitions.
 
 ## Shared component conventions

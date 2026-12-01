@@ -40,12 +40,12 @@ export function MarketCoinTable({ coins, period = "24h", showAllPeriods = false,
   const columns = useMemo<Column<Row>[]>(() => {
     const changes: MarketChangePeriod[] = showAllPeriods ? ["1h", "24h", "7d", "30d"] : [period];
     return [
-      { key: "rank", header: rankLabel, align: "right", sort: (coin) => coin.displayRank ?? coin.market_cap_rank ?? Number.MAX_SAFE_INTEGER, render: (coin) => <span className="tabular-nums text-muted">{coin.displayRank ?? coin.market_cap_rank ?? "—"}</span> },
+      { key: "rank", header: rankLabel, align: "right", hideBelowXL: true, sort: (coin) => coin.displayRank ?? coin.market_cap_rank ?? Number.MAX_SAFE_INTEGER, render: (coin) => <span className="tabular-nums text-muted">{coin.displayRank ?? coin.market_cap_rank ?? "—"}</span> },
       { key: "name", header: "Asset", sort: (coin) => coin.name, sticky: true, render: (coin) => <Link href={`/coins/${coin.id}`} className="flex min-w-36 items-center gap-2.5 hover:text-primary"><CoinLogo symbol={coin.symbol.toUpperCase()} color="var(--palette-series-purple)" image={coin.image} size={30} /><span className="min-w-0"><span className="block truncate font-semibold text-ink">{coin.name}</span><span className="text-[11px] uppercase text-muted">{coin.symbol}</span></span></Link> },
       { key: "price", header: "Price", align: "right", sort: (coin) => coin.current_price ?? -Infinity, className: "tabular-nums font-medium text-ink", render: (coin) => coin.current_price === null ? "—" : formatPrice(coin.current_price) },
       ...changes.map((changePeriod) => ({ key: changePeriod, header: changeLabel ?? changePeriod, align: "right" as const, sort: (coin: Row) => (coin[changeByPeriod[changePeriod]] as number | null) ?? -Infinity, render: (coin: Row) => { const value = coin[changeByPeriod[changePeriod]] as number | null; return value === null ? <span className="text-muted">—</span> : <PriceChangeIndicator value={value} variant="text" />; } })),
-      { key: "spark", header: "7d Trend", align: "right", render: (coin) => <Sparkline values={coin.sparkline_in_7d?.price ?? null} /> },
-      { key: "volume", header: "24h Volume", align: "right", sort: (coin) => coin.total_volume ?? -Infinity, className: "tabular-nums", render: (coin) => coin.total_volume === null ? "—" : usdCompact(coin.total_volume) },
+      { key: "spark", header: "7d Trend", align: "right", hideBelowXL: true, render: (coin) => <Sparkline values={coin.sparkline_in_7d?.price ?? null} /> },
+      { key: "volume", header: "24h Volume", align: "right", hideOnMobile: true, sort: (coin) => coin.total_volume ?? -Infinity, className: "tabular-nums", render: (coin) => coin.total_volume === null ? "—" : usdCompact(coin.total_volume) },
       { key: "mcap", header: "Market Cap", align: "right", sort: (coin) => coin.market_cap ?? -Infinity, className: "tabular-nums", render: (coin) => coin.market_cap === null ? "—" : usdCompact(coin.market_cap) },
     ];
   }, [changeLabel, period, rankLabel, showAllPeriods]);

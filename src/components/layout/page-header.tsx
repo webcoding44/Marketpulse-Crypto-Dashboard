@@ -15,7 +15,7 @@ export function PageHeader({ title, description, actions, badge, leading }: Prop
         {leading}
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2.5">
-          <h1 className="text-[25px] font-semibold leading-tight tracking-[-.035em] text-ink">{title}</h1>
+          <h1 className="text-[28px] font-semibold leading-9 tracking-[-.035em] text-ink">{title}</h1>
             {badge}
           </div>
           {description && <p className="mt-1 max-w-2xl text-sm text-muted">{description}</p>}

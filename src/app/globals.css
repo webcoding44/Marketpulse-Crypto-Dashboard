@@ -57,9 +57,9 @@
   --surface-glass: rgb(255 255 255 / 5%);
   --border-glass: rgb(255 255 255 / 10%);
   --auth-form-bg: #0B1020;
-  --auth-showcase-start: #0D1428;
-  --auth-showcase-mid: #0A1020;
-  --auth-showcase-end: #11142C;
+  --auth-showcase-start: var(--bg-subtle);
+  --auth-showcase-mid: var(--bg-base);
+  --auth-showcase-end: var(--surface-1);
   --auth-form-ink: #E6EAF5;
   --auth-form-muted: #8B95B3;
   --auth-form-label: #C5CDE0;
@@ -67,16 +67,16 @@
   --auth-input-border: #222C48;
   --auth-input-icon: #8B95B3;
   --auth-placeholder: #8B95B3;
-  --auth-showcase-ink: #F4F6FF;
-  --auth-showcase-muted: #A5B0C9;
-  --auth-showcase-subtle: #7786A4;
-  --auth-showcase-dim: #7483A1;
-  --auth-showcase-line: rgb(176 189 223 / 10%);
-  --auth-showcase-border: rgb(180 193 233 / 16%);
+  --auth-showcase-ink: var(--text-primary);
+  --auth-showcase-muted: var(--text-secondary);
+  --auth-showcase-subtle: var(--text-tertiary);
+  --auth-showcase-dim: var(--text-tertiary);
+  --auth-showcase-line: var(--border-subtle);
+  --auth-showcase-border: var(--border-default);
   --auth-showcase-card: rgb(35 46 75 / 84%);
   --auth-showcase-card-end: rgb(19 27 50 / 88%);
-  --auth-showcase-blue: #91ADFF;
-  --auth-showcase-aqua: #57E1CB;
+  --auth-showcase-blue: var(--accent-hover);
+  --auth-showcase-aqua: var(--info);
   --auth-showcase-green: #50DFA5;
   --auth-showcase-positive: #61D5A9;
   --auth-showcase-negative: #FF8994;
@@ -102,7 +102,7 @@
   --auth-showcase-asset-border: rgb(255 255 255 / 8%);
   --auth-showcase-feature-bg: rgb(104 132 222 / 9%);
   --auth-showcase-feature-border: rgb(153 174 240 / 12%);
-  --auth-showcase-surface-glow: color-mix(in srgb, var(--brand-blue) 19%, transparent);
+  --auth-showcase-surface-glow: color-mix(in srgb, var(--brand-blue) 6%, transparent);
   --auth-showcase-line: rgb(176 189 223 / 10%);
   --auth-showcase-line-soft: rgb(176 189 223 / 7%);
   --auth-showcase-glass: rgb(255 255 255 / 5%);
@@ -225,6 +225,27 @@
   --auth-input-icon: #8290A5;
   --auth-placeholder: #94A3B8;
   --auth-tagline: #8B95A8;
+  --auth-showcase-ink: #172033;
+  --auth-showcase-muted: #526078;
+  --auth-showcase-subtle: #64748B;
+  --auth-showcase-dim: #64748B;
+  --auth-showcase-line: rgb(23 32 51 / 9%);
+  --auth-showcase-line-soft: rgb(23 32 51 / 6%);
+  --auth-showcase-border: rgb(23 32 51 / 12%);
+  --auth-showcase-blue: #4F46E5;
+  --auth-showcase-aqua: #0369A1;
+  --auth-showcase-green: #15803D;
+  --auth-showcase-positive: #15803D;
+  --auth-showcase-negative: #B91C1C;
+  --auth-showcase-warning: #A16207;
+  --auth-showcase-gold: #A16207;
+  --auth-showcase-ethereum: #6D28D9;
+  --auth-showcase-solana: #0F766E;
+  --auth-showcase-bnb: #A16207;
+  --auth-showcase-asset-border: rgb(23 32 51 / 10%);
+  --auth-showcase-feature-bg: rgb(79 70 229 / 6%);
+  --auth-showcase-feature-border: rgb(79 70 229 / 12%);
+  --auth-showcase-surface-glow: color-mix(in srgb, var(--brand-blue) 4%, transparent);
 }
 
 .logo-mark {
@@ -250,6 +271,11 @@ input:not([type="checkbox"]):not([type="radio"]),
 select,
 textarea {
   accent-color: var(--primary);
+  border-radius: var(--radius-control);
+}
+
+button:not([role="tab"]) {
+  border-radius: var(--radius-control);
 }
 
 ::selection {
@@ -419,6 +445,51 @@ textarea {
 .sidebar-account-area {
   border-color: var(--border-glass);
   background: var(--surface-glass);
+}
+
+@media (min-width: 768px) and (max-width: 1279px) {
+  .sidebar-adaptive .sidebar-brand {
+    justify-content: center;
+    padding-inline: 0.5rem;
+  }
+
+  .sidebar-adaptive .sidebar-brand > a {
+    gap: 0;
+  }
+
+  .sidebar-adaptive .sidebar-brand > a > span:nth-child(2),
+  .sidebar-adaptive .sidebar-section-label,
+  .sidebar-adaptive .sidebar-link-label,
+  .sidebar-adaptive .sidebar-nav-group a > span,
+  .sidebar-adaptive .sidebar-profile-card > span:not(:first-child),
+  .sidebar-adaptive .sidebar-profile-card > svg {
+    display: none;
+  }
+
+  .sidebar-adaptive .sidebar-brand > button {
+    position: absolute;
+    top: 0.25rem;
+    right: 0.25rem;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .sidebar-adaptive nav {
+    padding-inline: 0.5rem;
+  }
+
+  .sidebar-adaptive .sidebar-nav-link {
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  .sidebar-adaptive .sidebar-account-area {
+    padding: 0.5rem;
+  }
+
+  .sidebar-adaptive .sidebar-profile-card {
+    justify-content: center;
+  }
 }
 
 .sidebar-profile-card {

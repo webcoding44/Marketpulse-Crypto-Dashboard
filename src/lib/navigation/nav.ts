@@ -1,4 +1,4 @@
-import { BarChart3, Coins, Image as ImageIcon, Landmark, LayoutDashboard, Layers } from "lucide-react";
+import { ArrowLeftRight, CandlestickChart, Coins, Image as ImageIcon, Landmark, LayoutDashboard, Layers } from "lucide-react";
 import type { NavGroup, NavLeaf } from "@/types";
 
 export const NAV_TOP: (NavLeaf & { icon: typeof LayoutDashboard })[] = [
@@ -10,8 +10,8 @@ export const NAV_GROUPS: NavGroup[] = [
     id: "markets", label: "Markets", icon: Coins, href: "/markets", match: ["/markets"],
     children: [],
   },
-  { id: "exchanges", label: "Exchanges", icon: BarChart3, href: "/markets/exchanges", match: ["/markets/exchanges", "/exchanges"], children: [] },
-  { id: "derivatives", label: "Derivatives", icon: BarChart3, href: "/markets/derivatives", match: ["/markets/derivatives", "/derivatives"], children: [] },
+  { id: "exchanges", label: "Exchanges", icon: ArrowLeftRight, href: "/markets/exchanges", match: ["/markets/exchanges", "/exchanges"], children: [] },
+  { id: "derivatives", label: "Derivatives", icon: CandlestickChart, href: "/markets/derivatives", match: ["/markets/derivatives", "/derivatives"], children: [] },
   {
     id: "defi", label: "DeFi & On-chain", icon: Layers, href: "/defi", match: ["/defi"],
     children: [],

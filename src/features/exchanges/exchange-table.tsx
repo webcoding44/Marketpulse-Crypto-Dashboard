@@ -41,6 +41,7 @@ export function ExchangeTable({ exchanges, pageSize = 10, withFilters = true }: 
       header: "Exchange",
       sort: (e) => e.name,
       sticky: true,
+      stickyLeft: 48,
       render: (e) => (
         <Link href={`/exchanges/${e.id}`} className="flex items-center gap-3">
           <ExchangeLogo name={e.name} color={e.color} />
@@ -53,12 +54,12 @@ export function ExchangeTable({ exchanges, pageSize = 10, withFilters = true }: 
     },
     { key: "trust", header: "Trust Score", sort: (e) => e.trust, render: (e) => <TrustScore score={e.trust} /> },
     { key: "vol", header: "24h Volume", align: "right", sort: (e) => e.volume24h, className: "font-semibold tabular-nums text-ink", render: (e) => usdCompact(e.volume24h) },
-    { key: "chg", header: "Volume 24h Δ", align: "right", sort: (e) => e.volumeChange, render: (e) => <PriceChangeIndicator value={e.volumeChange} /> },
-    { key: "pairs", header: "Pairs", align: "right", sort: (e) => e.pairs, className: "tabular-nums", render: (e) => formatNumber(e.pairs) },
-    { key: "coins", header: "Coins", align: "right", sort: (e) => e.coins, className: "tabular-nums", render: (e) => formatNumber(e.coins) },
-    { key: "visits", header: "Monthly Visits", align: "right", className: "tabular-nums", render: (e) => e.visits },
-    { key: "type", header: "Type", render: (e) => <StatusBadge tone="primary">{e.type}</StatusBadge> },
-    { key: "chart", header: "Volume 7d", align: "right", render: (e) => <SparklinePlaceholder data={e.spark} positive={e.volumeChange >= 0} width={104} height={34} /> },
+    { key: "chg", header: "Volume 24h Δ", align: "right", hideOnMobile: true, sort: (e) => e.volumeChange, render: (e) => <PriceChangeIndicator value={e.volumeChange} /> },
+    { key: "pairs", header: "Pairs", align: "right", hideBelowXL: true, sort: (e) => e.pairs, className: "tabular-nums", render: (e) => formatNumber(e.pairs) },
+    { key: "coins", header: "Coins", align: "right", hideBelowXL: true, sort: (e) => e.coins, className: "tabular-nums", render: (e) => formatNumber(e.coins) },
+    { key: "visits", header: "Monthly Visits", align: "right", hideBelowXL: true, className: "tabular-nums", render: (e) => e.visits },
+    { key: "type", header: "Type", hideBelowXL: true, render: (e) => <StatusBadge tone="primary">{e.type}</StatusBadge> },
+    { key: "chart", header: "Volume 7d", align: "right", hideBelowXL: true, render: (e) => <SparklinePlaceholder data={e.spark} positive={e.volumeChange >= 0} width={104} height={34} /> },
     {
       key: "go",
       header: <span className="sr-only">Open</span>,
