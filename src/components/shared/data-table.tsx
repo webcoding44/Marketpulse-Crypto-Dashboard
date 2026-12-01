@@ -14,7 +14,9 @@ export interface Column<T> {
   render: (row: T, index: number) => ReactNode;
   className?: string;
   sticky?: boolean;
+  stickyLeft?: number;
   hideOnMobile?: boolean;
+  hideBelowXL?: boolean;
 }
 
 interface Props<T> {
@@ -61,9 +63,9 @@ export function DataTable<T>({ columns, rows, rowKey, pageSize, minWidth = 900, 
 
   return (
     <div className={cn(!bare && "overflow-hidden")}>
-      <div className="overflow-x-auto">
-        <table className="w-full border-collapse text-[13px]" style={{ minWidth }}>
-          <thead>
+      <div className="max-h-[70vh] overflow-auto overscroll-contain">
+        <table className="w-full border-separate border-spacing-0 text-[13px]" style={{ minWidth }}>
+          <thead className="sticky top-0 z-20">
             <tr className="bg-soft/70">
               {columns.map((c) => {
                 const on = sort?.key === c.key;
@@ -75,9 +77,11 @@ export function DataTable<T>({ columns, rows, rowKey, pageSize, minWidth = 900, 
                     className={cn(
                       "whitespace-nowrap border-y border-line px-4 py-3 text-[10px] font-semibold uppercase tracking-[.08em] text-muted first:pl-5 last:pr-5",
                       ALIGN[c.align ?? "left"],
-                      c.sticky && "sticky left-0 z-10 bg-soft",
+                      c.sticky && "sticky left-0 z-30 bg-soft",
                       c.hideOnMobile && "hidden md:table-cell",
+                      c.hideBelowXL && "hidden xl:table-cell",
                     )}
+                    style={c.sticky ? { left: c.stickyLeft ?? 0 } : undefined}
                   >
                     {c.sort ? (
                       <button type="button" onClick={() => toggle(c.key)} className={cn("inline-flex items-center gap-1 transition-colors hover:text-ink", on && "text-ink", c.align === "right" && "flex-row-reverse")}>
@@ -100,12 +104,14 @@ export function DataTable<T>({ columns, rows, rowKey, pageSize, minWidth = 900, 
                     key={c.key}
                     className={cn(
                       "px-4 first:pl-5 last:pr-5",
-                      dense ? "py-2.5" : "py-3",
+                      dense ? "py-2" : "py-2.5",
                       ALIGN[c.align ?? "left"],
                       c.sticky && "sticky left-0 z-[1] bg-card group-hover:bg-[color-mix(in_srgb,var(--primary-soft)_40%,var(--card))]",
                       c.hideOnMobile && "hidden md:table-cell",
+                      c.hideBelowXL && "hidden xl:table-cell",
                       c.className,
                     )}
+                    style={c.sticky ? { left: c.stickyLeft ?? 0 } : undefined}
                   >
                     {c.render(row, offset + i)}
                   </td>

@@ -11,12 +11,13 @@ interface DropdownProps {
   align?: "left" | "right";
   width?: string;
   triggerClassName?: string;
+  title?: string;
   label?: string;
   side?: "top" | "bottom";
   interactive?: boolean;
 }
 
-export function Dropdown({ trigger, children, align = "right", width = "w-56", triggerClassName, label, side = "bottom", interactive = false }: DropdownProps) {
+export function Dropdown({ trigger, children, align = "right", width = "w-56", triggerClassName, title, label, side = "bottom", interactive = false }: DropdownProps) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -60,6 +61,7 @@ export function Dropdown({ trigger, children, align = "right", width = "w-56", t
         aria-expanded={open}
         aria-controls={menuId}
         aria-label={label}
+        title={title}
         onClick={() => setOpen((o) => !o)}
         className={cn("focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/25 focus-visible:ring-offset-2 focus-visible:ring-offset-card", triggerClassName)}
       >

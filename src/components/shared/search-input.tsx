@@ -3,6 +3,7 @@
 import { Search, X } from "lucide-react";
 import type { Ref } from "react";
 import { cn } from "@/lib/utils";
+import { Input } from "@/components/ui/field";
 
 interface Props {
   value: string;
@@ -21,7 +22,7 @@ export function SearchInput({ value, onChange, placeholder = "Search…", shortc
   return (
     <div className={cn("group relative flex items-center", className)}>
       <Search className={cn("pointer-events-none absolute left-3 text-muted", size === "lg" ? "size-5" : "size-4")} aria-hidden />
-      <input
+      <Input
         ref={inputRef}
         type="search"
         value={value}
@@ -30,7 +31,7 @@ export function SearchInput({ value, onChange, placeholder = "Search…", shortc
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={(e) => e.key === "Enter" && onEnter?.()}
         className={cn(
-          "w-full rounded-xl border border-line bg-card pl-9 pr-9 text-ink shadow-[0_1px_2px_rgba(21,27,43,0.02)] outline-none transition-all duration-150 placeholder:text-muted focus:border-primary focus:ring-4 focus:ring-primary/10 [&::-webkit-search-cancel-button]:hidden",
+          "w-full rounded-lg border border-line bg-card pl-9 pr-9 text-ink shadow-sm shadow-black/[0.02] outline-none transition-all duration-150 placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary/20 [&::-webkit-search-cancel-button]:hidden",
           size === "lg" && "pl-11",
           h,
         )}

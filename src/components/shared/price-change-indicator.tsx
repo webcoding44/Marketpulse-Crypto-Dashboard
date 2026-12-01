@@ -8,7 +8,7 @@ interface Props {
   dp?: number;
 }
 
-export function PriceChangeIndicator({ value, variant = "pill", className, dp = 2 }: Props) {
+export function PriceChangeIndicator({ value, variant = "text", className, dp = 2 }: Props) {
   const flat = Math.abs(value) < 0.005;
   const up = value > 0;
   const tone = flat ? "text-muted" : up ? "text-success" : "text-danger";
@@ -17,7 +17,7 @@ export function PriceChangeIndicator({ value, variant = "pill", className, dp = 
     return (
       <span className={cn("inline-flex items-center gap-0.5 text-[13px] font-medium tabular-nums", tone, className)}>
         {!flat && <Icon className="size-3.5" aria-hidden />}
-        {Math.abs(value).toFixed(dp)}%
+        {formatPct(value, dp)}
         <span className="sr-only">{up ? "up" : "down"}</span>
       </span>
     );
@@ -30,7 +30,7 @@ export function PriceChangeIndicator({ value, variant = "pill", className, dp = 
       )}
     >
       {!flat && <Icon className="size-3" aria-hidden />}
-      {flat ? "0.00%" : `${Math.abs(value).toFixed(dp)}%`}
+      {formatPct(value, dp)}
       <span className="sr-only">{flat ? "unchanged" : up ? "up" : "down"}</span>
     </span>
   );

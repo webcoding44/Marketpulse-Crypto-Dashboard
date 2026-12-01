@@ -106,7 +106,7 @@ export function LightweightChart({
     } else if (kind === "histogram") {
       series = chart.addSeries(HistogramSeries, { color: seriesColor, priceLineVisible: false, priceFormat: { type: "volume" } });
     } else {
-      series = chart.addSeries(AreaSeries, { lineColor: seriesColor, topColor: `${seriesColor}38`, bottomColor: `${seriesColor}00`, lineWidth: 2, crosshairMarkerRadius: 3, priceLineVisible: true, lastPriceAnimation: 0 });
+      series = chart.addSeries(AreaSeries, { lineColor: seriesColor, topColor: `${seriesColor}22`, bottomColor: `${seriesColor}00`, lineWidth: 2, crosshairMarkerRadius: 3, priceLineVisible: true, lastPriceAnimation: 0 });
     }
 
     chartRef.current = chart;
@@ -161,7 +161,7 @@ export function LightweightChart({
     });
     const seriesColor = color ? resolveColor(host, color) : colors.primary;
     if (kind === "candles") series.applyOptions({ upColor: colors.success, downColor: colors.danger, wickUpColor: colors.success, wickDownColor: colors.danger } as never);
-    else if (kind === "area") series.applyOptions({ lineColor: seriesColor, topColor: `${seriesColor}38`, bottomColor: `${seriesColor}00` } as never);
+    else if (kind === "area") series.applyOptions({ lineColor: seriesColor, topColor: `${seriesColor}22`, bottomColor: `${seriesColor}00` } as never);
     else if (kind === "line" || kind === "histogram") series.applyOptions({ color: seriesColor } as never);
   }, [resolvedTheme, kind, color, formatValue, showScales]);
 

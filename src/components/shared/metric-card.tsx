@@ -29,22 +29,29 @@ function toneForLabel(label: string): NonNullable<Props["tone"]> {
 
 export function MetricCard({ label, value, change, changeLabel = "24h", icon, hint, sparkSeed, className, tone }: Props) {
   const selectedTone = tone ?? toneForLabel(label);
+  const iconTone: Record<NonNullable<Props["tone"]>, string> = {
+    blue: "bg-primary-soft text-primary",
+    green: "bg-success-soft text-success",
+    purple: "bg-accent-soft text-accent",
+    orange: "bg-warning-soft text-warning",
+    pink: "bg-danger-soft text-danger",
+    teal: "bg-info-soft text-info",
+  };
   return (
-    <Card data-tone={selectedTone} className={cn("metric-card-color group relative flex flex-col justify-between gap-3 overflow-hidden border-transparent p-5 text-white shadow-[0_10px_24px_rgba(20,38,90,.12)] transition duration-200 hover:-translate-y-0.5 hover:shadow-pop", className)}>
-      <span aria-hidden className="pointer-events-none absolute -right-8 -top-12 size-36 rounded-full border border-white/10 bg-white/[0.04] transition-transform duration-300 group-hover:scale-110" />
-      <div className="flex items-center justify-between gap-2">
-        <span className="relative text-[13px] font-medium text-white/80">{label}</span>
-        {icon && <span className="relative flex size-9 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white shadow-sm [&_svg]:size-4">{icon}</span>}
+    <Card data-tone={selectedTone} className={cn("metric-card-color group relative flex min-h-[132px] flex-col justify-between gap-3 overflow-hidden p-4 transition duration-200 hover:-translate-y-0.5 hover:border-border-default hover:shadow-pop sm:p-5", className)}>
+      <div className="flex items-start justify-between gap-3">
+        <span className="text-xs font-medium text-muted">{label}</span>
+        {icon && <span className={cn("flex size-9 shrink-0 items-center justify-center rounded-xl [&_svg]:size-4", iconTone[selectedTone])}>{icon}</span>}
       </div>
       <div className="flex items-end justify-between gap-3">
         <div className="min-w-0">
-          <div className="truncate text-[24px] font-semibold leading-none tracking-tight text-white tabular-nums">{value}</div>
-          <div className="mt-2.5 flex items-center gap-1.5 text-xs text-white/70">
-            {change !== undefined && <PriceChangeIndicator value={change} className="border border-white/15 !bg-white/15 !text-white" />}
+          <div className="truncate text-[23px] font-semibold leading-none tracking-tight text-ink tabular-nums">{value}</div>
+          <div className="mt-2.5 flex min-h-4 items-center gap-1.5 text-xs text-muted">
+            {change !== undefined && <PriceChangeIndicator value={change} variant="text" />}
             {(changeLabel || hint) && <span className="truncate">{hint ?? changeLabel}</span>}
           </div>
         </div>
-        {sparkSeed && <SparklinePlaceholder seed={sparkSeed} positive={(change ?? 1) >= 0} color="var(--inverse-text)" width={78} height={38} className="relative shrink-0 opacity-85 transition-opacity group-hover:opacity-100" />}
+        {sparkSeed && <SparklinePlaceholder seed={sparkSeed} positive={(change ?? 1) >= 0} width={72} height={32} className="relative shrink-0 opacity-80 transition-opacity group-hover:opacity-100" />}
       </div>
     </Card>
   );

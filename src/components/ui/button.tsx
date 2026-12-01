@@ -6,7 +6,7 @@ type Variant = "primary" | "secondary" | "ghost" | "soft" | "danger" | "onPrimar
 type Size = "xs" | "sm" | "md" | "lg";
 
 const VARIANTS: Record<Variant, string> = {
-  primary: "bg-primary text-white hover:bg-primary-hover shadow-[0_1px_2px_rgba(49,92,245,0.4)]",
+  primary: "bg-primary text-white hover:bg-primary-hover shadow-sm shadow-primary/15",
   secondary: "bg-card text-ink border border-line hover:bg-soft",
   ghost: "text-muted hover:bg-soft hover:text-ink",
   soft: "bg-primary-soft text-primary hover:brightness-95",
@@ -14,10 +14,10 @@ const VARIANTS: Record<Variant, string> = {
   onPrimary: "bg-white text-primary hover:bg-white/90",
 };
 const SIZES: Record<Size, string> = {
-  xs: "h-7 px-2.5 text-xs gap-1 rounded-lg",
-  sm: "h-8 px-3 text-[13px] gap-1.5 rounded-[10px]",
-  md: "h-10 px-4 text-sm gap-2 rounded-xl",
-  lg: "h-12 px-5 text-sm gap-2 rounded-xl",
+  xs: "h-7 px-2.5 text-xs gap-1 rounded-md",
+  sm: "h-8 px-3 text-[13px] gap-1.5 rounded-lg",
+  md: "h-10 px-4 text-sm gap-2 rounded-lg",
+  lg: "h-11 px-5 text-sm gap-2 rounded-lg",
 };
 
 interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -31,7 +31,7 @@ interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 export function Button({ variant = "secondary", size = "md", href, icon, iconRight, block, className, children, ...rest }: Props) {
   const cls = cn(
-    "inline-flex shrink-0 items-center justify-center whitespace-nowrap font-medium transition-all duration-150 ease-out active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/25 focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50",
+        "inline-flex shrink-0 items-center justify-center whitespace-nowrap font-medium transition-all duration-150 ease-out active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/25 focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50",
     VARIANTS[variant],
     SIZES[size],
     block && "w-full",
