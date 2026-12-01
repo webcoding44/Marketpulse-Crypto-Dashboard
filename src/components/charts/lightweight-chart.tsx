@@ -1,0 +1,203 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { useTheme } from "next-themes";
+import {
+  AreaSeries, CandlestickSeries, ColorType, CrosshairMode, HistogramSeries,
+  LineSeries, createChart,
+  type IChartApi, type ISeriesApi, type MouseEventParams, type SeriesType, type Time,
+} from "lightweight-charts";
+import { createMockMarketCapSeries, type MockChartPoint, type MockOhlcPoint } from "@/lib/mock-data/chart-series";
+import { cn } from "@/lib/utils";
+
+export type FinancialChartKind = "area" | "line" | "candles" | "histogram";
+export type FinancialChartData = readonly MockChartPoint[] | readonly MockOhlcPoint[];
+
+interface Props {
+  data: FinancialChartData;
+  kind?: FinancialChartKind;
+  height?: number;
+  color?: string;
+  formatValue?: (value: number) => string;
+  showScales?: boolean;
+  showTooltip?: boolean;
+  width?: number | string;
+  className?: string;
+  ariaLabel?: string;
+}
+
+interface HoverValue { label: string; value: string; left: number; top: number }
+
+function palette(host: HTMLElement) {
+  const css = getComputedStyle(host);
+  const read = (token: string) => css.getPropertyValue(token).trim();
+  return {
+    card: read("--surface"),
+    ink: read("--text-muted"),
+    line: read("--border"),
+    primary: read("--brand-blue"),
+    success: read("--positive"),
+    danger: read("--negative"),
+  };
+}
+
+function resolveColor(host: HTMLElement, color: string) {
+  const variable = color.match(/^var\((--[^)]+)\)$/)?.[1];
+  return variable ? getComputedStyle(host).getPropertyValue(variable).trim() || color : color;
+}
+
+function formatTime(time: Time) {
+  if (typeof time === "number") return new Date(time * 1000).toLocaleString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "UTC" });
+  if (typeof time === "string") return time;
+  return `${time.year}-${String(time.month).padStart(2, "0")}-${String(time.day).padStart(2, "0")}`;
+}
+
+const defaultFormat = (value: number) => new Intl.NumberFormat("en-US", { notation: Math.abs(value) >= 1_000_000 ? "compact" : "standard", maximumFractionDigits: Math.abs(value) < 1 ? 6 : 2 }).format(value);
+const formatMarketCap = (value: number) => `$${(value / 1e12).toFixed(2)}T`;
+
+/** Client-only TradingView Lightweight Charts v5 adapter with theme, resize and crosshair handling. */
+export function LightweightChart({
+  data,
+  kind = "area",
+  height = 280,
+  color,
+  formatValue = defaultFormat,
+  showScales = true,
+  showTooltip = true,
+  width,
+  className,
+  ariaLabel = "Interactive financial chart",
+}: Props) {
+  const { resolvedTheme } = useTheme();
+  const hostRef = useRef<HTMLDivElement>(null);
+  const chartRef = useRef<IChartApi | null>(null);
+  const seriesRef = useRef<ISeriesApi<SeriesType, Time> | null>(null);
+  const [hover, setHover] = useState<HoverValue | null>(null);
+
+  useEffect(() => {
+    const host = hostRef.current;
+    if (!host) return;
+    const colors = palette(host);
+    const chart = createChart(host, {
+      width: Math.max(host.clientWidth, 1),
+      height,
+      autoSize: false,
+      layout: { background: { type: ColorType.Solid, color: colors.card }, textColor: colors.ink, attributionLogo: false },
+      grid: { vertLines: { color: showScales ? colors.line : "transparent", style: 2 }, horzLines: { color: showScales ? colors.line : "transparent", style: 2 } },
+      rightPriceScale: { visible: showScales, borderVisible: false, scaleMargins: { top: 0.12, bottom: 0.12 } },
+      leftPriceScale: { visible: false, borderVisible: false },
+      timeScale: { visible: showScales, borderVisible: false, timeVisible: true, secondsVisible: false, rightOffset: 1, minBarSpacing: 2 },
+      crosshair: {
+        mode: showTooltip ? CrosshairMode.Normal : CrosshairMode.Hidden,
+        vertLine: { color: colors.primary, width: 1, style: 2, labelBackgroundColor: colors.primary },
+        horzLine: { color: colors.primary, width: 1, style: 2, labelBackgroundColor: colors.primary },
+      },
+      handleScroll: showScales,
+      handleScale: showScales,
+      localization: { priceFormatter: formatValue },
+    });
+
+    let series: ISeriesApi<SeriesType, Time>;
+    const seriesColor = color ? resolveColor(host, color) : colors.primary;
+    if (kind === "candles") {
+      series = chart.addSeries(CandlestickSeries, { upColor: colors.success, downColor: colors.danger, borderVisible: false, wickUpColor: colors.success, wickDownColor: colors.danger, priceLineVisible: true });
+    } else if (kind === "line") {
+      series = chart.addSeries(LineSeries, { color: seriesColor, lineWidth: 2, crosshairMarkerRadius: 3, priceLineVisible: true, lastPriceAnimation: 0 });
+    } else if (kind === "histogram") {
+      series = chart.addSeries(HistogramSeries, { color: seriesColor, priceLineVisible: false, priceFormat: { type: "volume" } });
+    } else {
+      series = chart.addSeries(AreaSeries, { lineColor: seriesColor, topColor: `${seriesColor}38`, bottomColor: `${seriesColor}00`, lineWidth: 2, crosshairMarkerRadius: 3, priceLineVisible: true, lastPriceAnimation: 0 });
+    }
+
+    chartRef.current = chart;
+    seriesRef.current = series;
+
+    const resizeObserver = typeof ResizeObserver === "undefined" ? null : new ResizeObserver((entries) => {
+      const width = Math.floor(entries[0]?.contentRect.width ?? host.clientWidth);
+      if (width > 0) chart.applyOptions({ width });
+    });
+    resizeObserver?.observe(host);
+
+    const onCrosshairMove = (event: MouseEventParams<Time>) => {
+      if (!showTooltip || !event.point || event.time === undefined || event.point.x < 0 || event.point.y < 0) {
+        setHover(null);
+        return;
+      }
+      const item = event.seriesData.get(series);
+      if (!item || !("value" in item) && !("close" in item)) {
+        setHover(null);
+        return;
+      }
+      const value = "close" in item ? item.close : item.value;
+      setHover({
+        label: formatTime(event.time),
+        value: formatValue(value),
+        left: Math.max(8, Math.min(event.point.x + 12, host.clientWidth - 176)),
+        top: Math.max(8, Math.min(event.point.y + 12, height - 58)),
+      });
+    };
+    chart.subscribeCrosshairMove(onCrosshairMove);
+
+    return () => {
+      resizeObserver?.disconnect();
+      chart.unsubscribeCrosshairMove(onCrosshairMove);
+      chart.remove();
+      chartRef.current = null;
+      seriesRef.current = null;
+    };
+  }, [kind, height, showScales, showTooltip, color, formatValue]);
+
+  useEffect(() => {
+    const chart = chartRef.current;
+    const series = seriesRef.current;
+    const host = hostRef.current;
+    if (!chart || !series || !host) return;
+    const colors = palette(host);
+    chart.applyOptions({
+      layout: { background: { type: ColorType.Solid, color: colors.card }, textColor: colors.ink },
+      grid: { vertLines: { color: showScales ? colors.line : "transparent", style: 2 }, horzLines: { color: showScales ? colors.line : "transparent", style: 2 } },
+      crosshair: { vertLine: { color: colors.primary, labelBackgroundColor: colors.primary }, horzLine: { color: colors.primary, labelBackgroundColor: colors.primary } },
+      localization: { priceFormatter: formatValue },
+    });
+    const seriesColor = color ? resolveColor(host, color) : colors.primary;
+    if (kind === "candles") series.applyOptions({ upColor: colors.success, downColor: colors.danger, wickUpColor: colors.success, wickDownColor: colors.danger } as never);
+    else if (kind === "area") series.applyOptions({ lineColor: seriesColor, topColor: `${seriesColor}38`, bottomColor: `${seriesColor}00` } as never);
+    else if (kind === "line" || kind === "histogram") series.applyOptions({ color: seriesColor } as never);
+  }, [resolvedTheme, kind, color, formatValue, showScales]);
+
+  useEffect(() => {
+    const series = seriesRef.current;
+    const chart = chartRef.current;
+    if (!series || !chart || data.length === 0) return;
+    series.setData(data as never[]);
+    chart.timeScale().fitContent();
+  }, [data, kind]);
+
+  return (
+    <div ref={hostRef} role="group" aria-label={ariaLabel} className={cn(className ? "relative overflow-hidden rounded-lg" : "relative w-full overflow-hidden rounded-lg", className)} style={{ height, width }}>
+      {showTooltip && hover && <div aria-hidden className="pointer-events-none absolute z-10 rounded-lg border border-line bg-card/95 px-3 py-2 shadow-card" style={{ left: hover.left, top: hover.top, maxWidth: 164 }}>
+        <div className="text-[10px] text-muted">{hover.label}</div><div className="mt-0.5 text-xs font-semibold tabular-nums text-ink">{hover.value}</div>
+      </div>}
+      {showTooltip && <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noreferrer" className="absolute bottom-0.5 right-1 z-10 rounded bg-card/85 px-1 text-[8px] text-muted/80 hover:text-primary">Lightweight Charts</a>}
+    </div>
+  );
+}
+
+export function CryptoSparkline({ data, positive = true, width, height = 32, className }: { data: readonly MockChartPoint[]; positive?: boolean; width?: number | string; height?: number; className?: string }) {
+  const tint = positive ? "var(--success)" : "var(--danger)";
+  return <LightweightChart data={data} kind="line" height={height} width={width} color={tint} showScales={false} showTooltip={false} ariaLabel="Cryptocurrency price sparkline" className={className} />;
+}
+
+export function MarketCapChart({ timeframe = "30D", height = 226, kind = "area", className }: { timeframe?: string; height?: number; kind?: "area" | "line"; className?: string }) {
+  const data = createMockMarketCapSeries(timeframe);
+  return <LightweightChart data={data} kind={kind} height={height} formatValue={formatMarketCap} ariaLabel={`Global cryptocurrency market capitalization, ${timeframe} demonstration chart`} className={className} />;
+}
+
+export function CryptoPriceChart(props: Omit<Props, "kind"> & { kind?: "area" | "line" }) {
+  return <LightweightChart {...props} kind={props.kind ?? "area"} />;
+}
+
+export function CandlestickChart(props: Omit<Props, "kind">) {
+  return <LightweightChart {...props} kind="candles" />;
+}
+
