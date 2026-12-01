@@ -27,7 +27,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Par
   if (tab in legacyTabs) redirect(tab === "coins" ? "/markets" : `/markets?tab=${legacyTabs[tab]}`);
   if (tab === "all") {
     const page = positiveInt(first(params.page), 1);
-    const perPage = positiveInt(first(params.perPage), 50, 250);
+    const perPage = positiveInt(first(params.perPage), 15, 250);
     const response = await getCoinMarketsWithMetadata({ page, perPage, sparkline: true });
     return <LiveCoinMarketsView coins={response.data} page={page} perPage={perPage} checkedAt={response.fetchedAt} />;
   }
@@ -49,7 +49,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Par
     const categoryId = first(params.category);
     const selectedCategory = categories.find((category) => category.id === categoryId);
     const page = positiveInt(first(params.page), 1);
-    const perPage = positiveInt(first(params.perPage), 50, 250);
+    const perPage = positiveInt(first(params.perPage), 15, 250);
     const categoryResponse = selectedCategory ? await getCoinMarketsWithMetadata({ category: selectedCategory.id, page, perPage, sparkline: true }) : null;
     return <div className="space-y-6"><MarketTabs active="categories" /><CategoriesView categories={categories} checkedAt={categoryResponse?.fetchedAt ?? response.fetchedAt} selectedCategory={selectedCategory} categoryCoins={categoryResponse?.data ?? []} page={page} perPage={perPage} /></div>;
   }

@@ -31,12 +31,13 @@ interface Props<T> {
   /** Rendered in a bordered strip below the table body when there is no pagination */
   footer?: ReactNode;
   dense?: boolean;
+  striped?: boolean;
   bare?: boolean;
 }
 
 const ALIGN = { left: "text-left", right: "text-right", center: "text-center" };
 
-export function DataTable<T>({ columns, rows, rowKey, pageSize, minWidth = 900, initialSort, emptyTitle = "No results found", emptyDescription = "Try adjusting your search or filters.", footer, dense, bare }: Props<T>) {
+export function DataTable<T>({ columns, rows, rowKey, pageSize, minWidth = 900, initialSort, emptyTitle = "No results found", emptyDescription = "Try adjusting your search or filters.", footer, dense, striped, bare }: Props<T>) {
   const [sort, setSort] = useState(initialSort);
   const [page, setPage] = useState(1);
 
@@ -98,7 +99,7 @@ export function DataTable<T>({ columns, rows, rowKey, pageSize, minWidth = 900, 
           </thead>
           <tbody>
             {visible.map((row, i) => (
-              <tr key={rowKey(row)} className="group border-b border-line/70 transition-colors duration-150 last:border-b-0 hover:bg-primary-soft/35">
+              <tr key={rowKey(row)} className={cn("group border-b border-line/70 transition-colors duration-150 last:border-b-0 hover:bg-primary-soft/35", striped && "even:bg-soft/35")}>
                 {columns.map((c) => (
                   <td
                     key={c.key}

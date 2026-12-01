@@ -9,7 +9,7 @@ function formatCheckedAt(value: string) {
 }
 
 function Pager({ page, perPage, hasMore, tab }: { page: number; perPage: number; hasMore: boolean; tab: string }) {
-  const url = (target: number) => `${tab === "all" ? "/markets" : `/markets?tab=${tab}`}${target > 1 || perPage !== 50 ? `${tab === "all" ? "?" : "&"}page=${target}&perPage=${perPage}` : ""}`;
+  const url = (target: number) => `${tab === "all" ? "/markets" : `/markets?tab=${tab}`}${target > 1 || perPage !== 15 ? `${tab === "all" ? "?" : "&"}page=${target}&perPage=${perPage}` : ""}`;
   return <div className="flex items-center justify-between border-t border-line px-5 py-3 text-[13px]"><span className="text-muted">Page {page} · {perPage} per page</span><div className="flex gap-2">{page > 1 && <Link className="rounded-lg border border-line px-3 py-1.5 text-ink hover:bg-soft" href={url(page - 1)}>Previous</Link>}{hasMore && <Link className="rounded-lg border border-line px-3 py-1.5 text-ink hover:bg-soft" href={url(page + 1)}>Next</Link>}</div></div>;
 }
 
@@ -18,7 +18,7 @@ function UpdateTime({ value }: { value: string }) {
 }
 
 export function LiveCoinMarketsView({ coins, page, perPage, checkedAt }: { coins: CoinMarketData[]; page: number; perPage: number; checkedAt: string }) {
-  return <div className="space-y-6"><MarketTabs active="all" /><PageHeader title="All Cryptocurrencies" description="CoinGecko market data, ranked by market capitalization." /><UpdateTime value={checkedAt} /><div className="overflow-hidden rounded-[var(--radius-surface)] border border-line/90 bg-card shadow-card"><MarketCoinTable coins={coins} showAllPeriods /><Pager page={page} perPage={perPage} hasMore={coins.length === perPage} tab="all" /></div></div>;
+  return <div className="space-y-4"><MarketTabs active="all" /><PageHeader title="All Cryptocurrencies" description="CoinGecko market data, ranked by market capitalization." /><UpdateTime value={checkedAt} /><div className="overflow-hidden rounded-[var(--radius-surface)] border border-line/90 bg-card shadow-card"><MarketCoinTable coins={coins} showAllPeriods /><Pager page={page} perPage={perPage} hasMore={coins.length === perPage} tab="all" /></div></div>;
 }
 
 export function LiveTrendingView({ trending, checkedAt }: { trending: TrendingCoin[]; checkedAt: string }) {
