@@ -1,36 +1,41 @@
-# MarketPulse design system
+# MarketPulse workspace design system
 
-## Direction
+## Product direction
 
-An analytical workstation for reading crypto markets. Keep the page quiet and the data precise: graphite layers, clear typography, fine dividers, and restrained color. Avoid decorative glows and repeated card lift effects.
+MarketPulse is a crypto market reading desk. The main workspace uses a dark graphite base, hard-edged market tables, compact metadata, and a single steel-blue navigation accent. Numbers establish hierarchy; green and red only communicate reported market movement. Avoid repeated identical cards, decorative gradients, and hover lift on every surface.
 
-## Palette
+The left navigation rail is preserved independently. Workspace token overrides live under `.market-workspace`, which is a sibling to the sidebar; root/sidebar tokens and `.sidebar-*` rules remain unchanged.
 
-| Role | Token | Dark value |
-| --- | --- | --- |
-| Main background | `--bg-base` | `#0A0E11` |
-| Sidebar and secondary background | `--bg-subtle` | `#101519` |
-| Card surface | `--surface-1` | `#141A1F` |
-| Elevated surface | `--surface-2` | `#1A2228` |
-| Primary text | `--text-primary` | `#EDF2F4` |
-| Secondary text | `--text-secondary` | `#AAB6BC` |
-| Navigation accent | `--accent-primary` | `#5A9FE6` |
-| Positive movement | `--positive` | `#4BC48B` |
-| Negative movement | `--negative` | `#F07874` |
-| Warning | `--warning` | `#E8B85E` |
+## Scoped palette
 
-The light theme uses the parallel semantic tokens in `src/app/globals.css`.
+| Role | Workspace token | Dark | Light |
+| --- | --- | --- | --- |
+| Canvas | `--app` | `#0B1115` | `#F1F4F5` |
+| Main surface | `--card` | `#121A20` | `#FFFFFF` |
+| Raised surface | `--soft` | `#19242B` | `#E9EEF0` |
+| Divider | `--line` | `rgb(177 198 207 / 12%)` | `rgb(37 54 62 / 14%)` |
+| Primary text | `--ink` | `#EAF0F2` | `#19262C` |
+| Supporting text | `--muted` | `#9AABB3` | `#586970` |
+| Navigation accent | `--primary` | `#6BA9E2` | `#2D6F9F` |
+| Positive / negative | `--positive`, `--negative` | Existing semantic market colors | Existing semantic market colors |
 
-## Type and numbers
+These tokens override legacy semantic aliases only inside the right-side app canvas. The sidebar uses the root tokens. Default theme is dark; users can still switch themes.
 
-Use the shared Inter/system sans stack. Keep market values in tabular numerals, align comparable amounts to the right, and reserve monospace for addresses and technical identifiers. Use sentence case for page and section headings.
+## Typography and data
 
-## Layout and components
+Use the existing Inter/system sans stack. Use sentence case for headings, compact metadata for dense financial views, and tabular lining numerals for prices, percentages, ranks, and volumes. Right-align comparable numeric columns. Technical addresses may use a monospace face.
 
-- Desktop navigation rail: 272 px expanded, 76 px collapsed; compact to the icon rail at tablet widths.
-- Sticky header: 68 px, with breadcrumbs and global search; mobile search opens the discover route.
-- Main content: fluid width up to 1600 px, with a 12-column analytical grid at wide sizes.
-- Spacing follows the existing 4 px utility scale; tables stay dense while retaining row separation and tabular values.
-- Use flat, distinct graphite surfaces and fine borders. Use blue for navigation, green/red for signed movement, and amber for warnings or sample-data disclosure.
-- Charts use the existing Lightweight Charts integration; tables use the shared sortable, horizontally contained data table.
-- At narrow widths, stack dashboard regions, keep controls reachable, and contain wide tables inside their own scroll region.
+## Layout and component architecture
+
+- The fixed sidebar and its existing mobile drawer behavior remain outside the workspace skin.
+- The top bar holds breadcrumbs and global search in one compact row.
+- Section navigation uses a quiet underline state instead of a raised segmented pill.
+- Shared `Card`, `CardHeader`, `PageHeader`, and `DataTable` components set the visual baseline for markets, exchanges, derivatives, DeFi, NFTs, RWA, help, and discovery routes.
+- Overview follows the information flow: market tape → chart desk → leaders → asset table → movers → sectors and venues → on-chain and broad assets.
+- Market metrics are grouped in one tape; chart and market composition sit in a two-column analytical desk; category composition, venue tables, ranking lists, and RWA rows use data-specific layouts.
+- Existing CoinGecko services, cache policies, response types, and calculations remain the source of truth.
+- At tablet widths the chart desk and venue areas stack. At mobile widths the metric tape, assets, mover lists, and broad-market sections reflow to one or two columns. Wide tables remain contained in their own scroll region.
+
+## Interaction and accessibility
+
+Use Lucide icons with a consistent 16–18px stroke treatment. Keep controls keyboard reachable with visible focus, preserve search shortcut and drawer focus behavior, and use row highlighting rather than layout-shifting animation. Global reduced-motion rules disable transitions and animation. Loading, empty, and provider error states continue to use the existing shared components.

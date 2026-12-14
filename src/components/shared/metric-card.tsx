@@ -39,9 +39,9 @@ export function MetricCard({ label, value, change, changeLabel = "24h", icon, hi
   };
   return (
     <Card data-tone={selectedTone} className={cn("metric-card-color group relative flex min-h-[140px] flex-col justify-between gap-3 overflow-hidden p-4 transition-colors duration-150 hover:border-border-default sm:p-5", className)}>
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex items-center justify-between gap-3">
         <span className="text-[13px] font-medium text-muted">{label}</span>
-        {icon && <span className={cn("flex size-9 shrink-0 items-center justify-center rounded-xl [&_svg]:size-4", iconTone[selectedTone])}>{icon}</span>}
+        {icon && <span aria-hidden="true" className={cn("mp-metric-icon flex size-7 shrink-0 items-center justify-center rounded-md border border-line [&_svg]:size-4", iconTone[selectedTone])}>{icon}</span>}
       </div>
       <div className="flex items-end justify-between gap-3">
         <div className="min-w-0">

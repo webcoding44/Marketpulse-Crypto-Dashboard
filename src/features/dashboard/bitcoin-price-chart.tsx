@@ -22,6 +22,6 @@ export function BitcoinPriceChart({ points }: { points: Point[] }) {
         {PERIODS.map((item) => <button type="button" key={item.label} aria-pressed={period.label === item.label} onClick={() => setPeriod(item)} className={`min-h-11 min-w-11 rounded-lg px-2.5 text-[11px] font-semibold ${period.label === item.label ? "bg-card text-primary shadow-card" : "text-muted hover:text-ink"}`}>{item.label}</button>)}
       </div>
     </div>
-    {visible.length > 1 ? <LightweightChart data={visible} height={250} formatValue={money} ariaLabel={`Bitcoin price history for ${period.label}`} color="var(--brand-blue)" /> : <div className="flex h-[250px] items-center justify-center rounded-xl bg-soft/60 text-sm text-muted">Bitcoin price history is unavailable for this period.</div>}
+    {visible.length > 1 ? <LightweightChart data={visible} height={300} formatValue={money} ariaLabel={`Bitcoin price history for ${period.label}`} color="var(--brand-blue)" /> : <div className="flex h-[300px] items-center justify-center rounded-lg bg-soft/60 text-sm text-muted">Bitcoin price history is unavailable for this period.</div>}
   </div>;
 }

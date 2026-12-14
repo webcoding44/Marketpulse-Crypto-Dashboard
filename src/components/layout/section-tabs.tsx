@@ -12,8 +12,8 @@ export function SectionTabs() {
   const group = findGroup(pathname);
   if (!group || group.children.length < 2 || group.id === "markets") return null;
   return (
-    <nav aria-label={`${group.label} sections`} className="no-scrollbar -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-      <ul className="flex w-max items-center gap-1 rounded-xl border border-line bg-card p-1 shadow-card">
+    <nav aria-label={`${group.label} sections`} className="mp-section-nav no-scrollbar -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+      <ul className="mp-section-tabs flex w-max items-center gap-1 border-b border-line">
         {group.children.map((c) => {
           const on = isLeafActive(c, pathname, searchParams.toString());
           return (
@@ -21,7 +21,7 @@ export function SectionTabs() {
               <Link
                 href={c.href}
                 aria-current={on ? "page" : undefined}
-                className={cn("flex min-h-11 items-center whitespace-nowrap rounded-lg px-3 text-[13px] font-medium transition-colors", on ? "bg-primary text-white" : "text-muted hover:bg-soft hover:text-ink")}
+                className={cn("mp-section-tab flex min-h-11 items-center whitespace-nowrap border-b-2 border-transparent px-3 text-[13px] font-medium transition-colors", on ? "text-primary" : "text-muted hover:text-ink")}
               >
                 {c.label}
               </Link>

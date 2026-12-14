@@ -96,7 +96,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </aside>
       </div>
 
-      <div className={`app-canvas flex min-h-screen min-w-0 flex-col transition-[padding] duration-200 ${sidebarCollapsed ? "md:pl-[76px]" : "md:pl-[76px] xl:pl-[272px]"}`}>
+      <div className={`app-canvas market-workspace flex min-h-screen min-w-0 flex-col transition-[padding] duration-200 ${sidebarCollapsed ? "md:pl-[76px]" : "md:pl-[76px] xl:pl-[272px]"}`}>
         <Header onMenu={() => setOpen(true)} />
         <main id="main-content" tabIndex={-1} className="mx-auto w-full min-w-0 max-w-[1600px] flex-none space-y-5 px-4 py-5 sm:px-6 lg:px-8 2xl:px-10">
           <Suspense fallback={null}><SectionTabs /></Suspense>

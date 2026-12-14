@@ -27,15 +27,15 @@ export function Header({ onMenu }: { onMenu: () => void }) {
   const iconBtn = "relative inline-flex size-11 items-center justify-center rounded-xl border border-line bg-card text-muted transition-colors hover:bg-soft hover:text-ink";
 
   return (
-    <header className="sticky top-0 z-30 flex h-[68px] items-center gap-3 border-b border-line bg-app/95 px-4 sm:px-6 lg:px-8">
-      <button type="button" onClick={onMenu} aria-label="Open navigation" className={`${iconBtn} md:hidden`}>
+    <header className="mp-topbar sticky top-0 z-30 flex min-h-[68px] items-center gap-3 border-b border-line px-4 sm:px-6 lg:px-8">
+      <button type="button" onClick={onMenu} aria-label="Open navigation" className={`${iconBtn} mp-topbar-menu md:hidden`}>
         <Menu className="size-[18px]" />
       </button>
       <div className="min-w-0 flex-1">
         <Breadcrumbs />
       </div>
 
-      <SearchInput inputRef={ref} value={q} onChange={setQ} onEnter={go} placeholder="Search coins, tokens, pools, exchanges…" ariaLabel="Global search" shortcut="Ctrl/⌘ K" size="lg" className="hidden min-w-0 flex-[1.4] md:flex md:max-w-2xl" />
+      <SearchInput inputRef={ref} value={q} onChange={setQ} onEnter={go} placeholder="Search markets, assets, pools…" ariaLabel="Global search" shortcut="Ctrl/⌘ K" size="lg" className="mp-global-search hidden min-w-0 flex-[1.4] md:flex md:max-w-[560px]" />
       <Link href="/discover" aria-label="Search" className={`${iconBtn} md:hidden`}>
         <Search className="size-[18px]" />
       </Link>
