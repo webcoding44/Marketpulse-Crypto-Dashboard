@@ -117,7 +117,7 @@ export function NftOverviewView() {
   return (
     <div className="space-y-6">
       <NftSectionTabs active="overview" />
-      <PageHeader title="NFT Overview" description="Market-wide NFT volume, floor prices, trending collections and live sales." actions={<Button variant="primary" href="/nfts/collections">Browse collections</Button>} />
+      <PageHeader title="NFT Overview" description="A sample view of collection metrics, floor prices and recent sales." badge={<StatusBadge tone="warning">Illustrative data</StatusBadge>} actions={<Button variant="primary" href="/nfts/collections">Browse collections</Button>} />
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <MetricCard label="NFT Market Cap" value="$5.24B" change={1.9} icon={<Gem />} sparkSeed="nft-mc" />
         <MetricCard label="24h Volume" value="$42.8M" change={8.4} icon={<BarChart3 />} sparkSeed="nft-v" />
@@ -142,7 +142,7 @@ export function NftOverviewView() {
       </div>
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-5">
         <Card className="overflow-hidden xl:col-span-3"><CardHeader title="Collection Rankings" icon={<Crown />} action={<Button size="xs" variant="ghost" href="/nfts/top">Full ranking</Button>} /><div className="mt-4"><NftRankingTable rows={NFT_COLLECTIONS.slice(0, 6)} pageSize={6} /></div></Card>
-        <Card className="xl:col-span-2"><CardHeader title="Recent Sales" subtitle="Live marketplace activity" icon={<Tag />} /><div className="pt-2"><SalesFeed /></div></Card>
+        <Card className="xl:col-span-2"><CardHeader title="Recent Sales" subtitle="Illustrative sample transactions" icon={<Tag />} /><div className="pt-2"><SalesFeed /></div></Card>
       </div>
     </div>
   );

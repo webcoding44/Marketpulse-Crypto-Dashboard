@@ -31,14 +31,14 @@ export function SearchInput({ value, onChange, placeholder = "Search…", shortc
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={(e) => e.key === "Enter" && onEnter?.()}
         className={cn(
-          "w-full rounded-lg border border-line bg-card pl-9 pr-9 text-ink shadow-sm shadow-black/[0.02] outline-none transition-all duration-150 placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary/20 [&::-webkit-search-cancel-button]:hidden",
+          "min-h-11 w-full rounded-lg border border-line bg-card pl-9 pr-9 text-ink shadow-sm shadow-black/[0.02] outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary/20 [&::-webkit-search-cancel-button]:hidden",
           size === "lg" && "pl-11",
           h,
         )}
       />
       {value ? (
-        <button type="button" onClick={() => onChange("")} aria-label="Clear search" className="absolute right-2.5 rounded-md p-0.5 text-muted hover:text-ink">
-          <X className="size-3.5" />
+        <button type="button" onClick={() => onChange("")} aria-label="Clear search" className="absolute right-0 inline-flex size-11 items-center justify-center rounded-lg text-muted hover:bg-soft hover:text-ink">
+          <X className="size-4" />
         </button>
       ) : (
         shortcut && <kbd className="pointer-events-none absolute right-2.5 hidden rounded-md border border-line bg-soft px-1.5 py-0.5 text-[11px] font-medium text-muted sm:block">{shortcut}</kbd>

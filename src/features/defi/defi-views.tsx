@@ -173,7 +173,7 @@ export function PoolsListView({ variant }: { variant: "all" | "trending" | "new"
   const desc = { all: "Every tracked liquidity pool across DEXs and networks.", trending: "Pools with the strongest swap activity and volume momentum right now.", new: "Freshly created pools — higher opportunity, higher risk. Always verify the token." }[variant];
   return (
     <div className="space-y-6">
-      <PageHeader title={title} description={desc} badge={variant === "new" ? <StatusBadge tone="warning">High risk</StatusBadge> : variant === "trending" ? <StatusBadge tone="warning" dot>Live</StatusBadge> : undefined} actions={<Button href="/defi/screener" icon={<Filter className="size-4" />}>Pool screener</Button>} />
+      <PageHeader title={title} description={desc} badge={<span className="flex flex-wrap gap-1.5"><StatusBadge tone="warning">Sample data</StatusBadge>{variant === "new" && <StatusBadge tone="warning">High-risk examples</StatusBadge>}</span>} actions={<Button href="/defi/screener" icon={<Filter className="size-4" />}>Pool screener</Button>} />
       <Card className="overflow-hidden">
         <div className="space-y-3 border-b border-line p-5">
           <NetworkTabs value={net} onChange={setNet} />
@@ -368,7 +368,7 @@ export function TransactionsView() {
   const rows = TRANSACTIONS.filter((t) => (type === "all" || (type === "swap" ? t.type === "Swap" : t.type !== "Swap")) && (net === "All" || t.network === net));
   return (
     <div className="space-y-6">
-      <PageHeader title="On-chain Transactions" description="Real-time stream of swaps and liquidity events across tracked DEXs." badge={<StatusBadge tone="success" dot>Streaming</StatusBadge>} />
+      <PageHeader title="On-chain Transactions" description="Illustrative swaps and liquidity events across sample DEX activity." badge={<StatusBadge tone="warning">Sample data</StatusBadge>} />
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <MetricCard label="Transactions 24h" value="61.4M" change={3.7} icon={<Activity />} sparkSeed="tx-all" />
         <MetricCard label="Swap Volume" value="$11.9B" change={5.8} icon={<ArrowRightLeft />} sparkSeed="sv" />

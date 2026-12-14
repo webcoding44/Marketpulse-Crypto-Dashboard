@@ -58,7 +58,7 @@ export function CoinListView({ variant }: { variant: CoinListVariant }) {
       <PageHeader
         title={meta.title}
         description={meta.description}
-        badge={variant === "trending" ? <StatusBadge tone="warning" dot>Live ranking</StatusBadge> : undefined}
+        badge={<StatusBadge tone="warning">Sample data</StatusBadge>}
         actions={
           <>
             {variant === "all" && <Button href="/markets/compare" icon={<GitCompare className="size-4" />}>Compare coins</Button>}

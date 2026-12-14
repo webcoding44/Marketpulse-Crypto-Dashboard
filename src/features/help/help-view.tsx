@@ -4,7 +4,7 @@ import { Card, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
 const FAQ = [
-  ["Where does MarketPulse data come from?", "MarketPulse combines CoinGecko data with local sample data in sections that do not yet have a live provider. Each market page identifies its data source where available."],
+  ["Where does MarketPulse data come from?", "Connected market views use CoinGecko data and show when the request was checked. Some sections are product previews built from illustrative sample data; those sections are labeled on the page."],
   ["Can I trade or swap on MarketPulse?", "No. The converter and any trade-style buttons are visual prototypes only; MarketPulse never executes trades."],
   ["How are trust scores calculated?", "Trust scores combine liquidity depth, regulatory compliance, proof of reserves, web traffic and incident history."],
   ["What is the difference between a tokenized asset and the underlying?", "A tokenized asset is a blockchain token issued by a third party that tracks the value of a real-world asset. It does not necessarily carry the same rights or protections."],

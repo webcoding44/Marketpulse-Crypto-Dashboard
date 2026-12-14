@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useTheme } from "next-themes";
 import {
   AreaSeries, CandlestickSeries, ColorType, CrosshairMode, HistogramSeries,
@@ -54,6 +54,8 @@ function formatTime(time: Time) {
 
 const defaultFormat = (value: number) => new Intl.NumberFormat("en-US", { notation: Math.abs(value) >= 1_000_000 ? "compact" : "standard", maximumFractionDigits: Math.abs(value) < 1 ? 6 : 2 }).format(value);
 const formatMarketCap = (value: number) => `$${(value / 1e12).toFixed(2)}T`;
+const getChartValue = (point: MockChartPoint | MockOhlcPoint): number =>
+  "close" in point ? (point as MockOhlcPoint).close : (point as MockChartPoint).value;
 
 /** Client-only TradingView Lightweight Charts v5 adapter with theme, resize and crosshair handling. */
 export function LightweightChart({
@@ -69,10 +71,19 @@ export function LightweightChart({
   ariaLabel = "Interactive financial chart",
 }: Props) {
   const { resolvedTheme } = useTheme();
+  const descriptionId = useId();
   const hostRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<IChartApi | null>(null);
   const seriesRef = useRef<ISeriesApi<SeriesType, Time> | null>(null);
   const [hover, setHover] = useState<HoverValue | null>(null);
+  const firstPoint = data[0];
+  const lastPoint = data.at(-1);
+  const firstValue = firstPoint ? getChartValue(firstPoint) : null;
+  const lastValue = lastPoint ? getChartValue(lastPoint) : null;
+  const movement = firstValue !== null && lastValue !== null && firstValue !== 0 ? ((lastValue / firstValue) - 1) * 100 : null;
+  const description = data.length > 1 && firstValue !== null && lastValue !== null
+    ? `${data.length} observations; first value ${formatValue(firstValue)}, latest value ${formatValue(lastValue)}${movement === null ? "" : `, net change ${movement > 0 ? "+" : ""}${movement.toFixed(2)} percent`}.`
+    : data.length ? `Latest value ${formatValue(lastValue ?? 0)}.` : "No chart data is available.";
 
   useEffect(() => {
     const host = hostRef.current;
@@ -174,7 +185,8 @@ export function LightweightChart({
   }, [data, kind]);
 
   return (
-    <div ref={hostRef} role="group" aria-label={ariaLabel} className={cn(className ? "relative overflow-hidden rounded-lg" : "relative w-full overflow-hidden rounded-lg", className)} style={{ height, width }}>
+    <div ref={hostRef} role="group" aria-label={ariaLabel} aria-describedby={descriptionId} className={cn(className ? "relative overflow-hidden rounded-lg" : "relative w-full overflow-hidden rounded-lg", className)} style={{ height, width }}>
+      <span id={descriptionId} className="sr-only">{description}</span>
       {showTooltip && hover && <div aria-hidden className="pointer-events-none absolute z-10 rounded-lg border border-line bg-card/95 px-3 py-2 shadow-card" style={{ left: hover.left, top: hover.top, maxWidth: 164 }}>
         <div className="text-[10px] text-muted">{hover.label}</div><div className="mt-0.5 text-xs font-semibold tabular-nums text-ink">{hover.value}</div>
       </div>}

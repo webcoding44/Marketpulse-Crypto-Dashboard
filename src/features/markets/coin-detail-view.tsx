@@ -34,6 +34,7 @@ export function CoinDetailView({ coin }: { coin: Coin }) {
         description={undefined}
         badge={
           <span className="flex flex-wrap items-center gap-1.5">
+            <StatusBadge tone="warning">Sample data</StatusBadge>
             <StatusBadge tone="primary">Rank #{coin.rank}</StatusBadge>
             {coin.categories.map((c) => (
               <StatusBadge key={c}>{c}</StatusBadge>
@@ -96,7 +97,7 @@ export function CoinDetailView({ coin }: { coin: Coin }) {
 
         <div className="space-y-6">
           <Card>
-            <CardHeader title="Market Statistics" subtitle="Live valuation & supply" />
+            <CardHeader title="Market Statistics" subtitle="Illustrative valuation & supply" />
             <div className="px-5 pb-3 pt-2">
               <KeyStats
                 items={[

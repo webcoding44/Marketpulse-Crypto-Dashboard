@@ -9,8 +9,21 @@ function formatCheckedAt(value: string) {
 }
 
 function Pager({ page, perPage, hasMore, tab }: { page: number; perPage: number; hasMore: boolean; tab: string }) {
-  const url = (target: number) => `${tab === "all" ? "/markets" : `/markets?tab=${tab}`}${target > 1 || perPage !== 15 ? `${tab === "all" ? "?" : "&"}page=${target}&perPage=${perPage}` : ""}`;
-  return <div className="flex items-center justify-between border-t border-line px-5 py-3 text-[13px]"><span className="text-muted">Page {page} · {perPage} per page</span><div className="flex gap-2">{page > 1 && <Link className="rounded-lg border border-line px-3 py-1.5 text-ink hover:bg-soft" href={url(page - 1)}>Previous</Link>}{hasMore && <Link className="rounded-lg border border-line px-3 py-1.5 text-ink hover:bg-soft" href={url(page + 1)}>Next</Link>}</div></div>;
+  const url = (target: number, size = perPage) => {
+    const params = new URLSearchParams();
+    if (tab !== "all") params.set("tab", tab);
+    if (target > 1 || size !== 15) params.set("page", String(target));
+    if (size !== 15) params.set("perPage", String(size));
+    const query = params.toString();
+    return query ? `/markets?${query}` : "/markets";
+  };
+  return <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-4 py-3 text-[13px] sm:px-5">
+    <div className="flex flex-wrap items-center gap-3">
+      <span className="text-muted">Page {page}</span>
+      <div role="group" aria-label="Rows per page" className="flex items-center gap-1"><span className="mr-1 text-xs text-muted">Rows</span>{[15, 30, 50, 100].map((size) => <Link key={size} href={url(1, size)} aria-label={`${size} rows per page`} aria-current={perPage === size ? "true" : undefined} className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg px-2 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${perPage === size ? "bg-primary-soft text-primary" : "text-muted hover:bg-soft hover:text-ink"}`}>{size}</Link>)}</div>
+    </div>
+    <div className="flex gap-2">{page > 1 && <Link className="inline-flex min-h-11 items-center rounded-lg border border-line px-3 text-ink hover:bg-soft" href={url(page - 1)}>Previous</Link>}{hasMore && <Link className="inline-flex min-h-11 items-center rounded-lg border border-line px-3 text-ink hover:bg-soft" href={url(page + 1)}>Next</Link>}</div>
+  </div>;
 }
 
 function UpdateTime({ value }: { value: string }) {

@@ -19,7 +19,7 @@ export function BitcoinPriceChart({ points }: { points: Point[] }) {
     <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
       <div><div className="text-2xl font-semibold tabular-nums tracking-tight text-ink">{visible.length ? money(visible.at(-1)!.value) : "—"}</div><div className="mt-1 text-xs text-muted">Bitcoin price in USD{change === null ? "" : <span className={`ml-2 font-semibold ${change >= 0 ? "text-success" : "text-danger"}`}>{change >= 0 ? "+" : ""}{change.toFixed(2)}% selected period</span>}</div></div>
       <div className="flex rounded-xl bg-soft p-1" role="group" aria-label="Bitcoin chart timeframe">
-        {PERIODS.map((item) => <button type="button" key={item.label} aria-pressed={period.label === item.label} onClick={() => setPeriod(item)} className={`rounded-lg px-2.5 py-1.5 text-[11px] font-semibold ${period.label === item.label ? "bg-card text-primary shadow-card" : "text-muted hover:text-ink"}`}>{item.label}</button>)}
+        {PERIODS.map((item) => <button type="button" key={item.label} aria-pressed={period.label === item.label} onClick={() => setPeriod(item)} className={`min-h-11 min-w-11 rounded-lg px-2.5 text-[11px] font-semibold ${period.label === item.label ? "bg-card text-primary shadow-card" : "text-muted hover:text-ink"}`}>{item.label}</button>)}
       </div>
     </div>
     {visible.length > 1 ? <LightweightChart data={visible} height={250} formatValue={money} ariaLabel={`Bitcoin price history for ${period.label}`} color="var(--brand-blue)" /> : <div className="flex h-[250px] items-center justify-center rounded-xl bg-soft/60 text-sm text-muted">Bitcoin price history is unavailable for this period.</div>}

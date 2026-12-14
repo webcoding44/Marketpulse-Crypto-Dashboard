@@ -3,7 +3,7 @@ import { DashboardPreview } from "./dashboard-preview";
 import styles from "./auth.module.css";
 
 const features = [
-  { icon: TrendingUp, label: "Live prices & market cap" },
+  { icon: TrendingUp, label: "Prices & market cap" },
   { icon: BarChart3, label: "Trends across timeframes" },
   { icon: Star, label: "Watchlists & market movers" },
   { icon: Search, label: "Fast asset search" },
@@ -17,7 +17,7 @@ export function AuthShowcase() {
           <span className={styles.showcaseLogo}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h4l3-9 4 12 3-8h4" /></svg></span>
           <span>Market<span className={styles.brandAccent}>Pulse</span></span>
         </div>
-        <span className={styles.liveBadge}><i /> Live market data</span>
+        <span className={styles.previewBadge}><i aria-hidden="true" /> Product preview</span>
       </div>
       <div className={styles.showcaseCopy}>
         <p className={styles.kicker}>THE MARKET, IN FOCUS</p>

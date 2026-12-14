@@ -21,7 +21,7 @@ export function SectionTabs() {
               <Link
                 href={c.href}
                 aria-current={on ? "page" : undefined}
-                className={cn("block whitespace-nowrap rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors", on ? "bg-primary text-white" : "text-muted hover:bg-soft hover:text-ink")}
+                className={cn("flex min-h-11 items-center whitespace-nowrap rounded-lg px-3 text-[13px] font-medium transition-colors", on ? "bg-primary text-white" : "text-muted hover:bg-soft hover:text-ink")}
               >
                 {c.label}
               </Link>

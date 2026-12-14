@@ -85,7 +85,7 @@ export function DataTable<T>({ columns, rows, rowKey, pageSize, minWidth = 900, 
                     style={c.sticky ? { left: c.stickyLeft ?? 0 } : undefined}
                   >
                     {c.sort ? (
-                      <button type="button" onClick={() => toggle(c.key)} className={cn("inline-flex min-h-8 items-center gap-1 transition-colors hover:text-ink", on && "text-ink", c.align === "right" && "flex-row-reverse")}>
+                      <button type="button" onClick={() => toggle(c.key)} className={cn("inline-flex min-h-11 items-center gap-1 transition-colors hover:text-ink", on && "text-ink", c.align === "right" && "flex-row-reverse")}>
                         {c.header}
                         {on ? sort?.dir === "asc" ? <ArrowUp className="size-3" /> : <ArrowDown className="size-3" /> : <ArrowUpDown className="size-3 opacity-60" />}
                       </button>

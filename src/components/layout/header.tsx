@@ -35,7 +35,7 @@ export function Header({ onMenu }: { onMenu: () => void }) {
         <Breadcrumbs />
       </div>
 
-      <SearchInput inputRef={ref} value={q} onChange={setQ} onEnter={go} placeholder="Search coins, tokens, pools, exchanges..." ariaLabel="Global search" shortcut="Ctrl K" size="lg" className="hidden min-w-0 flex-[1.4] md:flex md:max-w-2xl" />
+      <SearchInput inputRef={ref} value={q} onChange={setQ} onEnter={go} placeholder="Search coins, tokens, pools, exchanges…" ariaLabel="Global search" shortcut="Ctrl/⌘ K" size="lg" className="hidden min-w-0 flex-[1.4] md:flex md:max-w-2xl" />
       <Link href="/discover" aria-label="Search" className={`${iconBtn} md:hidden`}>
         <Search className="size-[18px]" />
       </Link>

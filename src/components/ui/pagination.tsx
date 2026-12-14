@@ -19,7 +19,7 @@ export function Pagination({ page, pageSize, total, onChange }: Props) {
     if (i === 1 || i === pages || Math.abs(i - page) <= 1) nums.push(i);
     else if (nums[nums.length - 1] !== "…") nums.push("…");
   }
-  const base = "inline-flex size-8 items-center justify-center rounded-lg text-[13px] font-medium transition-colors";
+  const base = "inline-flex size-11 items-center justify-center rounded-lg text-[13px] font-medium transition-colors";
   return (
     <nav aria-label="Pagination" className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-5 py-3.5">
       <p className="text-[13px] text-muted">
