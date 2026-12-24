@@ -35,10 +35,10 @@ export function PerformanceHeatmap() {
               key={c.id}
               href={`/coins/${c.id}`}
               style={{ background: bg }}
-              className={cn("flex flex-col justify-between rounded-xl p-2.5 transition-transform hover:scale-[0.985]", SPANS[i], strong ? "text-white" : "text-ink")}
+              className={cn("flex flex-col justify-between rounded-xl p-2.5 transition-transform hover:scale-[0.985]", SPANS[i], strong ? "text-inverse" : "text-ink")}
             >
               <span className={cn("font-semibold", i < 3 ? "text-base" : "text-[13px]")}>{c.symbol}</span>
-              <span className={cn("text-xs font-medium tabular-nums", strong ? "text-white/90" : v >= 0 ? "text-success" : "text-danger")}>{formatPct(v)}</span>
+              <span className={cn("text-xs font-medium tabular-nums", strong ? "text-inverse-muted" : v >= 0 ? "text-success" : "text-danger")}>{formatPct(v)}</span>
             </Link>
           );
         })}

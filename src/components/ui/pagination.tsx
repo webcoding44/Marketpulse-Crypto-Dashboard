@@ -38,7 +38,7 @@ export function Pagination({ page, pageSize, total, onChange }: Props) {
               type="button"
               aria-current={n === page ? "page" : undefined}
               onClick={() => onChange(n)}
-              className={cn(base, n === page ? "bg-primary text-white" : "text-muted hover:bg-soft hover:text-ink")}
+              className={cn(base, n === page ? "bg-primary text-inverse" : "text-muted hover:bg-soft hover:text-ink")}
             >
               {n}
             </button>

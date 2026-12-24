@@ -249,7 +249,7 @@ function ProfilePanel({ user, refetch, onSignOut, signingOut, signOutError }: {
         </div>}
         {dirty && <div className="flex gap-2">
           <button type="button" disabled={savingProfile} onClick={cancelProfile} className="h-9 flex-1 rounded-xl border border-line px-3 text-xs font-medium text-muted hover:bg-soft disabled:opacity-50">Cancel</button>
-          <button type="button" disabled={savingProfile} onClick={() => void saveProfile()} className="inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-3 text-xs font-semibold text-white hover:bg-primary-hover disabled:opacity-60">
+          <button type="button" disabled={savingProfile} onClick={() => void saveProfile()} className="inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-3 text-xs font-semibold text-inverse hover:bg-primary-hover disabled:opacity-60">
             {savingProfile ? <><LoaderCircle className="size-4 animate-spin" />Saving</> : "Save profile"}
           </button>
         </div>}
@@ -262,7 +262,7 @@ function ProfilePanel({ user, refetch, onSignOut, signingOut, signOutError }: {
         </div>
         <div className="grid grid-cols-3 gap-1 rounded-xl bg-soft p-1">
           {themeOptions.map(({ value, label, icon: Icon }) => (
-            <button key={value} type="button" aria-pressed={preferences.theme === value} disabled={!ready || savingTheme} onClick={() => void changeTheme(value)} className={`flex h-9 items-center justify-center gap-1.5 rounded-lg text-[11px] font-medium transition disabled:opacity-60 ${preferences.theme === value ? "bg-card text-primary shadow-sm" : "text-muted hover:text-ink"}`}>
+            <button key={value} type="button" aria-pressed={preferences.theme === value} disabled={!ready || savingTheme} onClick={() => void changeTheme(value)} className={`flex h-9 items-center justify-center gap-1.5 rounded-lg text-[11px] font-medium transition disabled:opacity-60 ${preferences.theme === value ? "bg-card text-primary shadow-card" : "text-muted hover:text-ink"}`}>
               <Icon className="size-3.5" />{label}{preferences.theme === value && <Check className="size-3" />}
             </button>
           ))}

@@ -209,8 +209,8 @@ export function RwaExplorer({ assetType: routeType }: { assetType?: RwaAssetType
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
       {[
         { label: "Assets on this page", value: String(data.length), hint: "Loaded results", Icon: Coins, accent: "text-primary bg-primary-soft" },
-        { label: "Tokenized market cap", value: loadedMarketCap == null ? "N/A" : usdCompact(loadedMarketCap), hint: "Current API page only", Icon: Layers3, accent: "text-violet-300 bg-violet-400/10" },
-        { label: "Tokenized volume", value: loadedVolume == null ? "N/A" : usdCompact(loadedVolume), hint: "Current API page only", Icon: BarChart3, accent: "text-sky-300 bg-sky-400/10" },
+        { label: "Tokenized market cap", value: loadedMarketCap == null ? "N/A" : usdCompact(loadedMarketCap), hint: "Current API page only", Icon: Layers3, accent: "tone-etf" },
+        { label: "Tokenized volume", value: loadedVolume == null ? "N/A" : usdCompact(loadedVolume), hint: "Current API page only", Icon: BarChart3, accent: "tone-stock" },
         { label: "Positive 24h movers", value: `${positiveMovers} / ${data.length}`, hint: "Current API page only", Icon: ArrowUpRight, accent: "text-success bg-success/10" },
       ].map(({ label, value, hint, Icon, accent }) => <Card key={label} className="rwa-stat-card p-4 transition-transform duration-150 hover:-translate-y-0.5"><div className="flex items-start justify-between"><p className="text-[12px] font-medium text-muted">{label}</p><span className={`flex size-8 items-center justify-center rounded-lg ${accent}`}><Icon aria-hidden="true" className="size-4" /></span></div><p className="mt-3 text-[22px] font-semibold tracking-tight text-ink tabular-nums">{value}</p><p className="mt-1 text-[11px] text-muted">{hint}</p>{label === "Positive 24h movers" && <div className="mt-3 h-1 overflow-hidden rounded-full bg-soft"><div className="h-full rounded-full bg-success" style={{ width: `${data.length ? (positiveMovers / data.length) * 100 : 0}%` }} /></div>}</Card>)}
     </div>

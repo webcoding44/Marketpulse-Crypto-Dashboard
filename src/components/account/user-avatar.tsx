@@ -11,7 +11,7 @@ export function UserAvatar({ name, email, image, className }: { name: string; em
   const safeImage = image && (image.startsWith("/") && !image.startsWith("//") || /^https?:\/\//i.test(image)) ? image : null;
 
   return (
-    <span className={cn("relative inline-flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-primary to-accent text-sm font-semibold text-white ring-2 ring-card", className)}>
+    <span className={cn("relative inline-flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-primary to-accent text-sm font-semibold text-inverse ring-2 ring-card", className)}>
       {safeImage && !failedImage ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={safeImage} alt="" className="size-full object-cover" onError={() => setFailedImage(true)} />

@@ -14,14 +14,14 @@ export interface Holding {
 }
 
 export const WALLET_HOLDINGS: Holding[] = [
-  { symbol: "ETH", name: "Ethereum", color: "#627EEA", amount: 84.2, price: 3245.8, c24h: 2.41, cost: 2410 },
-  { symbol: "USDC", name: "USD Coin", color: "#2775CA", amount: 128400, price: 1, c24h: 0, cost: 1 },
-  { symbol: "WBTC", name: "Wrapped Bitcoin", color: "#F7931A", amount: 2.84, price: 62820, c24h: 1.9, cost: 48200 },
-  { symbol: "LINK", name: "Chainlink", color: "#2A5ADA", amount: 4200, price: 14.62, c24h: 3.82, cost: 9.4 },
-  { symbol: "UNI", name: "Uniswap", color: "#FF007A", amount: 6800, price: 7.92, c24h: -2.8, cost: 9.1 },
-  { symbol: "ARB", name: "Arbitrum", color: "#28A0F0", amount: 24000, price: 1.08, c24h: -0.9, cost: 1.34 },
-  { symbol: "PEPE", name: "Pepe", color: "#4C9A2A", amount: 480000000, price: 0.00000842, c24h: 9.8, cost: 0.0000041 },
-  { symbol: "AAVE", name: "Aave", color: "#B6509E", amount: 120, price: 98.4, c24h: 2.1, cost: 74 },
+  { symbol: "ETH", name: "Ethereum", color: "var(--palette-color-627eea)", amount: 84.2, price: 3245.8, c24h: 2.41, cost: 2410 },
+  { symbol: "USDC", name: "USD Coin", color: "var(--palette-color-2775ca)", amount: 128400, price: 1, c24h: 0, cost: 1 },
+  { symbol: "WBTC", name: "Wrapped Bitcoin", color: "var(--palette-color-f7931a)", amount: 2.84, price: 62820, c24h: 1.9, cost: 48200 },
+  { symbol: "LINK", name: "Chainlink", color: "var(--palette-color-2a5ada)", amount: 4200, price: 14.62, c24h: 3.82, cost: 9.4 },
+  { symbol: "UNI", name: "Uniswap", color: "var(--palette-color-ff007a)", amount: 6800, price: 7.92, c24h: -2.8, cost: 9.1 },
+  { symbol: "ARB", name: "Arbitrum", color: "var(--palette-color-28a0f0)", amount: 24000, price: 1.08, c24h: -0.9, cost: 1.34 },
+  { symbol: "PEPE", name: "Pepe", color: "var(--palette-color-4c9a2a)", amount: 480000000, price: 0.00000842, c24h: 9.8, cost: 0.0000041 },
+  { symbol: "AAVE", name: "Aave", color: "var(--palette-color-b6509e)", amount: 120, price: 98.4, c24h: 2.1, cost: 74 },
 ];
 
 export const holdingValue = (h: Holding) => h.amount * h.price;

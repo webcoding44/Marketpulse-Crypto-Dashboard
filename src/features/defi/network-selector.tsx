@@ -23,7 +23,7 @@ export function NetworkSelector({ networks, selectedId, pathname, query, resetDe
     <nav aria-label="Network" className="no-scrollbar flex gap-1.5 overflow-x-auto pb-1">
       {[{ id: "all", label: "All Networks", color: "var(--primary)", imageUrl: null }, ...options].map((network) => {
         const selected = selectedId === network.id;
-        return <Link key={network.id} href={hrefFor(network.id)} aria-current={selected ? "page" : undefined} className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3 py-1.5 text-[13px] font-medium transition-colors ${selected ? "border-primary bg-primary text-white" : "border-line bg-card text-muted hover:border-primary/30 hover:text-ink"}`}>
+        return <Link key={network.id} href={hrefFor(network.id)} aria-current={selected ? "page" : undefined} className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3 py-1.5 text-[13px] font-medium transition-colors ${selected ? "border-primary bg-primary text-inverse" : "border-line bg-card text-muted hover:border-primary/30 hover:text-ink"}`}>
           {network.id === "all" ? <span className="size-2 rounded-full" style={{ backgroundColor: selected ? "white" : network.color }} /> : network.imageUrl ? <Image src={network.imageUrl} alt="" width={16} height={16} unoptimized className="size-4 rounded-full" /> : <span className="size-2 rounded-full" style={{ backgroundColor: selected ? "white" : network.color }} />}{network.label}
         </Link>;
       })}

@@ -3,14 +3,14 @@ import type { OnchainNetwork } from "@/lib/coingecko/onchain-types";
 export interface NetworkOption extends OnchainNetwork { label: string; color: string }
 
 const requested: { label: string; color: string; match: RegExp }[] = [
-  { label: "Ethereum", color: "#627EEA", match: /ethereum|^eth$/i },
-  { label: "Solana", color: "#9945FF", match: /solana|^sol$/i },
-  { label: "BNB Chain", color: "#F3BA2F", match: /bnb|binance.*smart.*chain|^bsc$/i },
-  { label: "Base", color: "#0052FF", match: /^base$/i },
-  { label: "Arbitrum", color: "#28A0F0", match: /^arbitrum/i },
-  { label: "Polygon", color: "#8247E5", match: /polygon|matic/i },
-  { label: "Optimism", color: "#FF0420", match: /optimism|^op$/i },
-  { label: "Avalanche", color: "#E84142", match: /avalanche|^avax$/i },
+  { label: "Ethereum", color: "var(--palette-ethereum)", match: /ethereum|^eth$/i },
+  { label: "Solana", color: "var(--palette-solana)", match: /solana|^sol$/i },
+  { label: "BNB Chain", color: "var(--palette-bnb)", match: /bnb|binance.*smart.*chain|^bsc$/i },
+  { label: "Base", color: "var(--palette-base)", match: /^base$/i },
+  { label: "Arbitrum", color: "var(--palette-arbitrum)", match: /^arbitrum/i },
+  { label: "Polygon", color: "var(--palette-polygon)", match: /polygon|matic/i },
+  { label: "Optimism", color: "var(--palette-optimism)", match: /optimism|^op$/i },
+  { label: "Avalanche", color: "var(--palette-avalanche)", match: /avalanche|^avax$/i },
 ];
 
 export function networkOptions(networks: OnchainNetwork[]): NetworkOption[] {

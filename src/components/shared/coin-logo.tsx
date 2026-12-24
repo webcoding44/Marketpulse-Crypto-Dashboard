@@ -18,13 +18,13 @@ export function CoinLogo({ symbol, color, size = 36, rounded = "full", className
   return (
     <span
       aria-hidden
-      className={cn("inline-flex shrink-0 select-none items-center justify-center font-bold text-white", rounded === "full" ? "rounded-full" : "rounded-xl", className)}
+      className={cn("inline-flex shrink-0 select-none items-center justify-center font-bold text-inverse", rounded === "full" ? "rounded-full" : "rounded-xl", className)}
       style={{
         width: size,
         height: size,
         fontSize: size * (glyph.length > 1 ? 0.34 : 0.46),
         background: `linear-gradient(145deg, ${color}, color-mix(in srgb, ${color} 72%, var(--background)))`,
-        boxShadow: "inset 0 1px 0 var(--border-glass)",
+        boxShadow: "var(--shadow-logo)",
       }}
     >
       {image ? <Image src={image} alt={`${symbol} logo`} width={size} height={size} unoptimized className="h-full w-full object-cover" /> : glyph}

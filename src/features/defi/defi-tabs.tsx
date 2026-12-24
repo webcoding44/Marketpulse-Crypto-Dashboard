@@ -16,7 +16,7 @@ export function DefiTabs({ active }: { active: (typeof TABS)[number][0] }) {
           aria-current={active === id ? "page" : undefined}
           className={active === "overview"
             ? `mp-market-tab inline-flex min-h-11 items-center whitespace-nowrap border-b-2 border-transparent px-3 text-[13px] font-medium transition-colors duration-200 ${active === id ? "text-primary" : "text-muted hover:text-ink"}`
-            : `rounded-lg px-3 py-1.5 text-[13px] font-medium ${active === id ? "bg-primary text-white" : "text-muted hover:bg-soft hover:text-ink"}`}
+            : `rounded-lg px-3 py-1.5 text-[13px] font-medium ${active === id ? "bg-primary text-inverse" : "text-muted hover:bg-soft hover:text-ink"}`}
         >
           {label}
         </Link>

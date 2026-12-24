@@ -1,8 +1,8 @@
 .rememberRow { display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: 12px; margin-top: -3px; }
-.remember { display: inline-flex; min-height: 44px; align-items: center; gap: 9px; color: #687386; font-size: 12px; cursor: pointer; }
-.remember input { width: 17px; height: 17px; margin: 0; accent-color: #2f6bff; }
-.secureNote { display: inline-flex; align-items: center; gap: 6px; color: #687386; font-size: 11px; }
-.secureNote svg { color: #2589d8; }
+.remember { display: inline-flex; min-height: 44px; align-items: center; gap: 9px; color: var(--text-muted); font-size: 12px; cursor: pointer; }
+.remember input { width: 17px; height: 17px; margin: 0; accent-color: var(--brand-blue); }
+.secureNote { display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: 11px; }
+.secureNote svg { color: var(--positive); }
 
 @media (max-width: 420px) {
   .rememberRow { gap: 8px; }

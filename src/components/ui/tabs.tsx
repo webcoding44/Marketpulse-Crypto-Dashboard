@@ -38,7 +38,7 @@ export function Tabs({ items, value, defaultValue, onChange, variant = "segmente
       {items.map((it) => {
         const on = it.id === active;
         const btn = {
-          segmented: on ? "bg-card text-ink shadow-sm" : "text-muted hover:text-ink",
+          segmented: on ? "bg-card text-ink shadow-card" : "text-muted hover:text-ink",
           underline: on ? "border-primary text-ink" : "border-transparent text-muted hover:text-ink",
           pill: on ? "bg-primary-soft text-primary border border-primary/15" : "bg-card border border-line text-muted hover:text-ink",
         }[variant];
@@ -54,7 +54,7 @@ export function Tabs({ items, value, defaultValue, onChange, variant = "segmente
           >
             {it.label}
             {it.count !== undefined && (
-              <span className={cn("rounded-md px-1.5 text-[11px] tabular-nums", on && variant === "pill" ? "bg-white/20" : "bg-soft text-muted")}>
+              <span className={cn("rounded-md px-1.5 text-[11px] tabular-nums", on && variant === "pill" ? "bg-inverse-muted" : "bg-soft text-muted")}>
                 {it.count}
               </span>
             )}

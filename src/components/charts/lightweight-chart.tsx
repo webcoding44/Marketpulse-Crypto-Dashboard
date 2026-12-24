@@ -196,9 +196,9 @@ export function LightweightChart({
   }, [data, kind]);
 
   return (
-    <div ref={hostRef} role="group" aria-label={ariaLabel} aria-describedby={descriptionId} className={cn(className ? "relative overflow-hidden rounded-lg" : "relative w-full overflow-hidden rounded-lg", className)} style={{ height, width }}>
+    <div ref={hostRef} role="group" aria-label={ariaLabel} aria-describedby={descriptionId} className={cn("mp-chart-host relative overflow-hidden rounded-lg", data.length > 0 && "mp-chart-enter", className)} style={{ height, width }}>
       <span id={descriptionId} className="sr-only">{description}</span>
-      {showTooltip && hover && <div aria-hidden className="pointer-events-none absolute z-10 rounded-lg border border-line bg-card/95 px-3 py-2 shadow-card" style={{ left: hover.left, top: hover.top, maxWidth: 164 }}>
+      {showTooltip && hover && <div aria-hidden className="mp-chart-tooltip pointer-events-none absolute z-10 rounded-lg border border-line bg-card/95 px-3 py-2 shadow-card" style={{ left: hover.left, top: hover.top, maxWidth: 164 }}>
         <div className="text-[10px] text-muted">{hover.label}</div><div className="mt-0.5 text-xs font-semibold tabular-nums text-ink">{hover.value}</div>
       </div>}
       {showTooltip && <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noreferrer" className="absolute bottom-0.5 right-1 z-10 rounded bg-card/85 px-1 text-[8px] text-muted/80 hover:text-primary">Lightweight Charts</a>}

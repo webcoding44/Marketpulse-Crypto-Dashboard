@@ -36,7 +36,7 @@ export function ChartToolbar({ type, onTypeChange, showTools = false, className 
       <div className="flex items-center gap-0.5 rounded-xl border border-line bg-soft p-0.5">
         {types.map((t) => (
           <Tooltip key={t.id} content={t.label} side="bottom">
-            <button type="button" aria-label={t.label} aria-pressed={active === t.id} onClick={() => set(t.id)} className={cn(btn, active === t.id && "bg-card text-primary shadow-sm hover:text-primary")}>
+            <button type="button" aria-label={t.label} aria-pressed={active === t.id} onClick={() => set(t.id)} className={cn(btn, active === t.id && "bg-card text-primary shadow-card hover:text-primary")}>
               <t.icon />
             </button>
           </Tooltip>

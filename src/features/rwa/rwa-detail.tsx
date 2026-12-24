@@ -14,7 +14,7 @@ function TextValue({ value }: { value: unknown }) {
 }
 
 export function RwaDetailUnavailable({ message }: { message: string }) {
-  return <Card className="p-6"><div className="flex flex-col items-center py-12 text-center"><AlertTriangle className="mb-4 size-8 text-warning" /><h1 className="text-lg font-semibold text-ink">RWA details are unavailable</h1><p className="mt-2 max-w-lg text-sm text-muted">{message}</p><Link href="/rwa" className="mt-5 rounded-xl bg-primary px-4 py-2 text-sm font-medium text-white">Back to RWA markets</Link></div></Card>;
+  return <Card className="p-6"><div className="flex flex-col items-center py-12 text-center"><AlertTriangle className="mb-4 size-8 text-warning" /><h1 className="text-lg font-semibold text-ink">RWA details are unavailable</h1><p className="mt-2 max-w-lg text-sm text-muted">{message}</p><Link href="/rwa" className="mt-5 rounded-xl bg-primary px-4 py-2 text-sm font-medium text-inverse">Back to RWA markets</Link></div></Card>;
 }
 
 export function RwaDetailView({ asset }: { asset: RwaDetailType }) {

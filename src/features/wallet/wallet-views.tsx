@@ -47,7 +47,7 @@ function WalletShell({ title, description, children }: { title: string; descript
       </Card>
       <Card className="flex flex-wrap items-center justify-between gap-4 p-5">
         <div className="flex items-center gap-4">
-          <span className="flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-accent text-white"><Wallet className="size-6" /></span>
+          <span className="flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-accent text-inverse"><Wallet className="size-6" /></span>
           <div>
             <div className="flex items-center gap-2"><span className="font-mono text-sm font-semibold text-ink">{shortAddress(q.startsWith("0x") && q.length > 20 ? q : WALLET_ADDRESS, 10, 8)}</span><button type="button" aria-label="Copy address" className="text-muted hover:text-ink"><Copy className="size-3.5" /></button></div>
             <div className="mt-1.5 flex flex-wrap gap-1.5"><StatusBadge tone="primary">Active trader</StatusBadge><StatusBadge tone="success"><ShieldCheck className="size-3" /> Low risk</StatusBadge><StatusBadge>First seen 2.4y ago</StatusBadge></div>

@@ -2,6 +2,7 @@
 
 import { Menu } from "lucide-react";
 import { Breadcrumbs } from "./breadcrumbs";
+import { ThemeToggleButton } from "./theme-toggle";
 
 export function Header({ onMenu }: { onMenu: () => void }) {
   const iconBtn = "relative inline-flex size-11 items-center justify-center rounded-xl border border-line bg-card text-muted transition-colors hover:bg-soft hover:text-ink";
@@ -14,6 +15,7 @@ export function Header({ onMenu }: { onMenu: () => void }) {
       <div className="min-w-0 flex-1">
         <Breadcrumbs />
       </div>
+      <ThemeToggleButton />
     </header>
   );
 }

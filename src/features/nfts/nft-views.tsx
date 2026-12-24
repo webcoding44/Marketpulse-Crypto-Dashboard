@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { BadgeCheck, BarChart3, Crown, Flame, Gem, Image as ImageIcon, Layers, ShoppingCart, Tag, Users } from "lucide-react";
 import { NFT_COLLECTIONS, SALES, getCollection, type NftCollection } from "@/lib/mock-data/nfts";
 import { PageHeader } from "@/components/layout/page-header";
@@ -23,18 +23,19 @@ import { NetworkChip } from "@/features/defi/defi-tables";
 import { cn, formatNumber, rng, shortAddress } from "@/lib/utils";
 
 export function NftArt({ colors, seed = 1, className }: { colors: [string, string]; seed?: number; className?: string }) {
+  const gradientId = `nft-gradient-${useId().replace(/:/g, "")}`;
   const r = rng(seed * 7919 + 13);
   const blobs = Array.from({ length: 4 }, () => ({ cx: r() * 100, cy: r() * 100, r: 14 + r() * 30, o: 0.12 + r() * 0.25 }));
   const eye = 34 + r() * 8;
   return (
     <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" className={cn("size-full", className)} aria-hidden>
       <defs>
-        <linearGradient id={`g${seed}-${colors[0].slice(1)}`} x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor={colors[0]} />
           <stop offset="1" stopColor={colors[1]} />
         </linearGradient>
       </defs>
-      <rect width="100" height="100" fill={`url(#g${seed}-${colors[0].slice(1)})`} />
+      <rect width="100" height="100" fill={`url(#${gradientId})`} />
       {blobs.map((b, i) => <circle key={i} cx={b.cx} cy={b.cy} r={b.r} fill="var(--inverse-text)" opacity={b.o} />)}
       <path d={`M0 ${78 + r() * 10} Q 30 ${60 + r() * 14} 55 ${76 + r() * 8} T 100 ${70 + r() * 10} V100 H0Z`} fill="var(--palette-black)" opacity="0.18" />
       {/* simple character mark */}
@@ -52,8 +53,8 @@ export function CollectionCard({ c }: { c: NftCollection }) {
       <Card className="overflow-hidden transition-all group-hover:-translate-y-0.5 group-hover:shadow-pop">
         <div className="relative aspect-[5/4] overflow-hidden">
           <div className="size-full transition-transform duration-300 group-hover:scale-105"><NftArt colors={c.colors} seed={c.rank} /></div>
-          <span className="absolute left-3 top-3 rounded-lg bg-black/40 px-2 py-0.5 text-[11px] font-semibold text-white backdrop-blur">#{c.rank}</span>
-          <span className="absolute right-3 top-3 rounded-lg bg-black/40 px-2 py-0.5 text-[11px] font-medium text-white backdrop-blur">{c.chain}</span>
+          <span className="absolute left-3 top-3 rounded-lg border border-line bg-card/95 px-2 py-0.5 text-[11px] font-semibold text-ink shadow-card">#{c.rank}</span>
+          <span className="absolute right-3 top-3 rounded-lg border border-line bg-card/95 px-2 py-0.5 text-[11px] font-medium text-ink shadow-card">{c.chain}</span>
         </div>
         <div className="p-4">
           <div className="flex items-center gap-1.5"><h3 className="truncate text-sm font-semibold text-ink">{c.name}</h3><BadgeCheck className="size-4 shrink-0 text-primary" /></div>
@@ -106,7 +107,7 @@ function NftSectionTabs({ active }: { active: "overview" | "collections" | "tren
   return (
     <nav aria-label="NFT views" className="no-scrollbar -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
       <div className="flex w-max items-center gap-1 rounded-xl border border-line bg-card p-1 shadow-card">
-        {tabs.map(([id, label, href]) => <Link key={id} href={href} aria-current={active === id ? "page" : undefined} className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors ${active === id ? "bg-primary text-white" : "text-muted hover:bg-soft hover:text-ink"}`}>{label}</Link>)}
+        {tabs.map(([id, label, href]) => <Link key={id} href={href} aria-current={active === id ? "page" : undefined} className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors ${active === id ? "bg-primary text-inverse" : "text-muted hover:bg-soft hover:text-ink"}`}>{label}</Link>)}
       </div>
     </nav>
   );
@@ -186,7 +187,7 @@ export function CollectionDetailView({ id }: { id: string }) {
   return (
     <div className="space-y-6">
       <Card className="overflow-hidden">
-        <div className="relative h-36 sm:h-48"><NftArt colors={c.colors} seed={c.rank + 40} className="scale-150 opacity-90" /><div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" /></div>
+        <div className="relative h-36 sm:h-48"><NftArt colors={c.colors} seed={c.rank + 40} className="scale-150 opacity-90" /><div className="absolute inset-0 bg-gradient-to-t from-ink/25 to-transparent" /></div>
         <div className="flex flex-wrap items-end justify-between gap-4 px-5 pb-5">
           <div className="-mt-12 flex items-end gap-4">
             <span className="size-24 shrink-0 overflow-hidden rounded-2xl ring-4 ring-card"><NftArt colors={c.colors} seed={c.rank} /></span>

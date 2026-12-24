@@ -15,6 +15,7 @@ const PreferencesContext = createContext<PreferencesContextValue | null>(null);
 export function UserPreferencesProvider({ children }: { children: ReactNode }) {
   const [preferences, setPreferences] = useState(DEFAULT_PREFERENCES);
   const [ready, setReady] = useState(false);
+  const [hasServerPreferences, setHasServerPreferences] = useState(false);
   const { setTheme } = useTheme();
 
   useEffect(() => {
@@ -22,7 +23,9 @@ export function UserPreferencesProvider({ children }: { children: ReactNode }) {
     void fetch("/api/account/preferences", { cache: "no-store" })
       .then(async (response) => {
         if (!response.ok) throw new Error("Could not load your preferences");
-        return response.json() as Promise<UserPreferences>;
+        const value = await response.json() as UserPreferences;
+        if (active) setHasServerPreferences(true);
+        return value;
       })
       .then((value) => {
         if (active) setPreferences(value);
@@ -35,8 +38,8 @@ export function UserPreferencesProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (ready) setTheme(preferences.theme);
-  }, [ready, preferences.theme, setTheme]);
+    if (ready && hasServerPreferences) setTheme(preferences.theme);
+  }, [ready, hasServerPreferences, preferences.theme, setTheme]);
 
   const savePreferences = useCallback(async (next: UserPreferences) => {
     try {

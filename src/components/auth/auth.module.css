@@ -87,23 +87,23 @@
 
 .authContent { animation: authEnter .45s cubic-bezier(.2,.8,.2,1) both; }
 .formBrand { margin-block-end: clamp(34px, 6vh, 62px); }.formBrand .brand { color: var(--text); font-size: 18px; }
-.formBrand :global(span[aria-hidden="true"]) { box-shadow: 0 7px 18px var(--focus-ring); }
+.formBrand :global(span[aria-hidden="true"]) { box-shadow: var(--shadow-control); }
 .welcome { margin-block-end: 10px; color: var(--brand-blue); font-size: 9px; letter-spacing: .16em; }
 .heading { margin: 0; color: var(--text); font-size: clamp(27px, 2.5vw, 34px); font-weight: 650; line-height: 1.2; letter-spacing: -.045em; }
 .subheading { margin: 10px 0 0; color: var(--text-muted); font-size: 13px; line-height: 1.6; }
 .form { display: grid; gap: 18px; margin-block-start: 31px; }
 .field { display: grid; gap: 8px; }.field > label { color: var(--text-muted); font-size: 12px; font-weight: 600; }
-.inputShell { display: flex; height: 48px; align-items: center; gap: 11px; border: 1px solid var(--border); border-radius: 8px; padding-inline: 14px 11px; background: var(--surface); box-shadow: inset 0 1px 2px var(--auth-form-shadow), 0 1px 2px var(--auth-form-shadow); transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease; }
-.inputShell:focus-within { border-color: var(--brand-blue); background: var(--surface); box-shadow: 0 0 0 3px var(--focus-ring), 0 4px 12px var(--auth-form-shadow); }
+.inputShell { display: flex; height: 48px; align-items: center; gap: 11px; border: 1px solid var(--border); border-radius: 8px; padding-inline: 14px 11px; background: var(--surface); box-shadow: var(--shadow-card); transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease; }
+.inputShell:focus-within { border-color: var(--brand-blue); background: var(--surface); box-shadow: var(--shadow-focus); }
 .inputIcon { flex: none; color: var(--text-muted); }.input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: 13px; }.input::placeholder { color: var(--text-muted); }.input:focus-visible { outline: none; }
 .passwordToggle { display: grid; width: 30px; height: 30px; flex: none; place-items: center; border: 0; border-radius: 8px; background: transparent; color: var(--text-muted); cursor: pointer; }.passwordToggle:hover { background: var(--surface-elevated); color: var(--text); }
-.inputInvalid { border-color: var(--negative); }.inputInvalid:focus-within { box-shadow: 0 0 0 3px color-mix(in srgb, var(--negative) 14%, transparent); }
+.inputInvalid { border-color: var(--negative); }.inputInvalid:focus-within { box-shadow: var(--shadow-focus-danger); }
 .rememberRow { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-block-start: -3px; }
 .remember { display: inline-flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: 11px; cursor: pointer; }.remember input { width: 14px; height: 14px; margin: 0; accent-color: var(--brand-blue); }
 .secureNote { display: inline-flex; align-items: center; gap: 5px; color: var(--text-muted); font-size: 10px; }.secureNote svg { color: var(--positive); }
 .errorSlot { min-height: 0; }.error { margin: -6px 0 0; color: var(--negative); font-size: 11px; line-height: 1.5; }
-.submit { display: flex; height: 48px; align-items: center; justify-content: center; gap: 9px; border: 0; border-radius: 8px; background: var(--primary); box-shadow: 0 4px 12px var(--focus-ring); color: var(--inverse-text); font: inherit; font-size: 13px; font-weight: 650; cursor: pointer; transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease; }
-.submit:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 16px var(--focus-ring); filter: brightness(1.04); }.submit:active:not(:disabled) { transform: translateY(0); }.submit:disabled { cursor: wait; opacity: .78; }
+.submit { display: flex; height: 48px; align-items: center; justify-content: center; gap: 9px; border: 0; border-radius: 8px; background: var(--primary); box-shadow: var(--shadow-control); color: var(--inverse-text); font: inherit; font-size: 13px; font-weight: 650; cursor: pointer; transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease; }
+.submit:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--shadow-hover); filter: brightness(1.04); }.submit:active:not(:disabled) { transform: translateY(0); }.submit:disabled { cursor: wait; opacity: .78; }
 .submitArrow { transition: transform 180ms ease; }.submit:hover .submitArrow { transform: translateX(3px); }.spinner { animation: authSpin .9s linear infinite; }
 .switchPrompt { margin-block-start: 25px; color: var(--text-muted); font-size: 12px; text-align: center; }.switchPrompt a { color: var(--brand-blue); font-weight: 650; text-decoration: none; }.switchPrompt a:hover { text-decoration: underline; }
 .legal { margin: 26px 0 0; color: var(--text-muted); font-size: 10px; line-height: 1.7; text-align: center; }.legal a { color: var(--text-muted); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 2px; }

@@ -25,7 +25,7 @@ export function SearchInput({ value, onChange, placeholder = "Search…", classN
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
         className={cn(
-          "min-h-11 w-full rounded-lg border border-line bg-card pl-9 pr-9 text-ink shadow-sm shadow-black/[0.02] outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary/20 [&::-webkit-search-cancel-button]:hidden",
+          "min-h-11 w-full rounded-lg border border-line bg-card pl-9 pr-9 text-ink shadow-card outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary/20 [&::-webkit-search-cancel-button]:hidden",
           size === "lg" && "pl-11",
           h,
         )}

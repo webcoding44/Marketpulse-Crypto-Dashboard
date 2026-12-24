@@ -6,12 +6,12 @@ type Variant = "primary" | "secondary" | "ghost" | "soft" | "danger" | "onPrimar
 type Size = "xs" | "sm" | "md" | "lg";
 
 const VARIANTS: Record<Variant, string> = {
-  primary: "bg-primary text-white hover:bg-primary-hover",
+  primary: "bg-primary text-inverse hover:bg-primary-hover",
   secondary: "bg-card text-ink border border-line hover:bg-soft",
   ghost: "text-muted hover:bg-soft hover:text-ink",
   soft: "bg-primary-soft text-primary hover:brightness-95",
   danger: "bg-danger-soft text-danger hover:brightness-95",
-  onPrimary: "bg-white text-primary hover:bg-white/90",
+  onPrimary: "bg-[var(--inverse-text)] text-primary hover:opacity-90",
 };
 const SIZES: Record<Size, string> = {
   xs: "h-7 px-2.5 text-xs gap-1 rounded-md",

@@ -22,18 +22,18 @@ export interface NftCollection {
 
 type R = [string, string, string, string, number, number, number, number, number, number, number, number, number, string];
 const ROWS: R[] = [
-  ["pudgy-penguins", "Pudgy Penguins", "#7DD3FC", "#6366F1", 11.8, 4.2, 842, 12.4, 61, 5120, 8888, 6.1, 420, "Ethereum"],
-  ["bored-ape-yacht-club", "Bored Ape Yacht Club", "#FBBF24", "#B45309", 9.4, -1.8, 611, -6.2, 38, 5840, 10000, 4.8, 740, "Ethereum"],
-  ["cryptopunks", "CryptoPunks", "#F472B6", "#7C3AED", 42.1, 1.1, 538, 3.4, 12, 3480, 10000, 3.1, 4200, "Ethereum"],
-  ["azuki", "Azuki", "#F87171", "#7F1D1D", 3.9, 7.4, 402, 22.8, 74, 4980, 10000, 9.2, 380, "Ethereum"],
-  ["degods", "DeGods", "#34D399", "#064E3B", 6.2, 2.6, 318, 8.1, 44, 3120, 9999, 5.4, 210, "Solana"],
-  ["milady-maker", "Milady Maker", "#E879F9", "#4C1D95", 3.1, 5.9, 296, 14.3, 58, 4540, 9998, 7.3, 190, "Ethereum"],
-  ["mad-lads", "Mad Lads", "#FB923C", "#9A3412", 142, 3.3, 274, 5.2, 39, 3620, 10000, 8.4, 2100, "Solana"],
-  ["doodles", "Doodles", "#60A5FA", "#F472B6", 1.6, -3.1, 188, -9.7, 62, 5010, 10000, 2.2, 90, "Ethereum"],
-  ["moonbirds", "Moonbirds", "#A78BFA", "#1E1B4B", 1.9, 0.9, 164, 1.1, 96, 5220, 10000, 1.8, 140, "Ethereum"],
-  ["mutant-ape-yacht-club", "Mutant Ape Yacht Club", "#4ADE80", "#14532D", 1.3, -0.7, 152, -2.4, 115, 11800, 19420, 1.4, 80, "Ethereum"],
-  ["cool-cats", "Cool Cats", "#38BDF8", "#0369A1", 0.46, 2.2, 74, 4.3, 148, 3680, 9933, 0.9, 20, "Ethereum"],
-  ["parallel-alpha", "Parallel Alpha", "#FACC15", "#1F2937", 0.18, 9.4, 61, 31.2, 244, 6820, 10782, 0.6, 12, "Base"],
+  ["pudgy-penguins", "Pudgy Penguins", "var(--palette-color-7dd3fc)", "var(--palette-color-6366f1)", 11.8, 4.2, 842, 12.4, 61, 5120, 8888, 6.1, 420, "Ethereum"],
+  ["bored-ape-yacht-club", "Bored Ape Yacht Club", "var(--palette-color-fbbf24)", "var(--palette-color-b45309)", 9.4, -1.8, 611, -6.2, 38, 5840, 10000, 4.8, 740, "Ethereum"],
+  ["cryptopunks", "CryptoPunks", "var(--palette-color-f472b6)", "var(--palette-color-7c3aed)", 42.1, 1.1, 538, 3.4, 12, 3480, 10000, 3.1, 4200, "Ethereum"],
+  ["azuki", "Azuki", "var(--palette-color-f87171)", "var(--palette-color-7f1d1d)", 3.9, 7.4, 402, 22.8, 74, 4980, 10000, 9.2, 380, "Ethereum"],
+  ["degods", "DeGods", "var(--palette-color-34d399)", "var(--palette-color-064e3b)", 6.2, 2.6, 318, 8.1, 44, 3120, 9999, 5.4, 210, "Solana"],
+  ["milady-maker", "Milady Maker", "var(--palette-color-e879f9)", "var(--palette-color-4c1d95)", 3.1, 5.9, 296, 14.3, 58, 4540, 9998, 7.3, 190, "Ethereum"],
+  ["mad-lads", "Mad Lads", "var(--palette-color-fb923c)", "var(--palette-color-9a3412)", 142, 3.3, 274, 5.2, 39, 3620, 10000, 8.4, 2100, "Solana"],
+  ["doodles", "Doodles", "var(--palette-color-60a5fa)", "var(--palette-color-f472b6)", 1.6, -3.1, 188, -9.7, 62, 5010, 10000, 2.2, 90, "Ethereum"],
+  ["moonbirds", "Moonbirds", "var(--palette-color-a78bfa)", "var(--palette-color-1e1b4b)", 1.9, 0.9, 164, 1.1, 96, 5220, 10000, 1.8, 140, "Ethereum"],
+  ["mutant-ape-yacht-club", "Mutant Ape Yacht Club", "var(--palette-color-4ade80)", "var(--palette-color-14532d)", 1.3, -0.7, 152, -2.4, 115, 11800, 19420, 1.4, 80, "Ethereum"],
+  ["cool-cats", "Cool Cats", "var(--palette-color-38bdf8)", "var(--palette-color-0369a1)", 0.46, 2.2, 74, 4.3, 148, 3680, 9933, 0.9, 20, "Ethereum"],
+  ["parallel-alpha", "Parallel Alpha", "var(--palette-color-facc15)", "var(--palette-color-1f2937)", 0.18, 9.4, 61, 31.2, 244, 6820, 10782, 0.6, 12, "Base"],
 ];
 
 export const NFT_COLLECTIONS: NftCollection[] = ROWS.map((r, i) => ({

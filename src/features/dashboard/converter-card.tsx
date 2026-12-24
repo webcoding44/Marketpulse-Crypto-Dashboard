@@ -21,7 +21,7 @@ function CoinPicker({ value, onChange, exclude }: { value: string; onChange: (s:
       align="left"
       width="w-52"
       label="Select asset"
-      triggerClassName="flex items-center gap-2 rounded-xl bg-card px-2.5 py-1.5 text-sm font-semibold text-ink shadow-sm ring-1 ring-line hover:bg-soft"
+      triggerClassName="flex items-center gap-2 rounded-xl bg-card px-2.5 py-1.5 text-sm font-semibold text-ink shadow-card ring-1 ring-line hover:bg-soft"
       trigger={
         <>
           <CoinLogo symbol={c.symbol} color={c.color} size={24} />
@@ -82,7 +82,7 @@ export function ConverterCard() {
         </div>
 
         <div className="relative z-[1] -my-4 flex justify-center">
-          <button type="button" onClick={flip} aria-label="Swap direction" className="flex size-9 items-center justify-center rounded-xl bg-primary text-white shadow-[0_4px_12px_rgba(49,92,245,0.4)] ring-4 ring-card transition-colors hover:bg-primary-hover">
+          <button type="button" onClick={flip} aria-label="Swap direction" className="flex size-9 items-center justify-center rounded-xl bg-primary text-inverse shadow-[var(--shadow-control)] ring-4 ring-card transition-colors hover:bg-primary-hover">
             <ArrowDownUp className="size-4" />
           </button>
         </div>

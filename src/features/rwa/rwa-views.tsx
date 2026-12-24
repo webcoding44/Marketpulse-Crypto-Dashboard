@@ -34,7 +34,7 @@ function RwaSectionTabs({ active }: { active: "all" | RwaCategory }) {
   return (
     <nav aria-label="Real world asset views" className="no-scrollbar -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
       <div className="flex w-max items-center gap-1 rounded-xl border border-line bg-card p-1 shadow-card">
-        {tabs.map(([id, label, href]) => <Link key={id} href={href} aria-current={active === id ? "page" : undefined} className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors ${active === id ? "bg-primary text-white" : "text-muted hover:bg-soft hover:text-ink"}`}>{label}</Link>)}
+        {tabs.map(([id, label, href]) => <Link key={id} href={href} aria-current={active === id ? "page" : undefined} className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors ${active === id ? "bg-primary text-inverse" : "text-muted hover:bg-soft hover:text-ink"}`}>{label}</Link>)}
       </div>
     </nav>
   );

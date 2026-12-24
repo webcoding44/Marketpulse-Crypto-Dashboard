@@ -3,7 +3,7 @@ import Link from "next/link";
 export function LogoMark({ size = 36 }: { size?: number }) {
   return (
     <span
-      className="logo-mark inline-flex shrink-0 items-center justify-center rounded-xl text-[var(--inverse-text)] shadow-[0_4px_12px_var(--focus-ring)]"
+      className="logo-mark inline-flex shrink-0 items-center justify-center rounded-xl text-[var(--inverse-text)] shadow-[var(--shadow-control)]"
       style={{ width: size, height: size }}
       aria-hidden
     >

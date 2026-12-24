@@ -11,7 +11,6 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       enableSystem
       storageKey="cv-theme"
       enableColorScheme
-      disableTransitionOnChange
     >
       {children}
     </NextThemesProvider>
