@@ -1,6 +1,5 @@
-import { AuthLayout } from "@/components/auth/auth-layout";
-import { SignInForm } from "@/components/auth/sign-in-form";
+import { SignInExperience } from "@/components/auth/sign-in-experience";
 
 export default function SignInPage() {
-  return <AuthLayout><SignInForm /></AuthLayout>;
+  return <SignInExperience />;
 }

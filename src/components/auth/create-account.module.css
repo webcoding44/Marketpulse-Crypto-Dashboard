@@ -1,0 +1,139 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+
+.page {
+  --signup-bg: #ffffff;
+  --signup-soft: #eaf1ff;
+  --signup-blue: #2f6bff;
+  --signup-border: #e4ebf5;
+  --signup-ink: #1f2a3d;
+  --signup-muted: #687386;
+  display: grid;
+  min-height: 100svh;
+  grid-template-columns: minmax(480px, 1fr) minmax(0, 1fr);
+  background: var(--signup-bg);
+  color: var(--signup-ink);
+  font-family: Manrope, ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.formPanel {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  align-items: center;
+  padding: 70px clamp(32px, 7vw, 112px);
+  background: var(--signup-bg);
+}
+
+.formContent { width: 100%; max-width: 430px; margin-inline: auto; animation: reveal .38s cubic-bezier(.2,.75,.25,1) both; }
+.brand { display: inline-flex; min-height: 44px; align-items: center; gap: 11px; color: var(--signup-ink); font-size: 19px; font-weight: 800; letter-spacing: -.055em; text-decoration: none; }
+.logoMark { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 12px; background: var(--signup-blue); color: #fff; }
+.logoMark svg { width: 25px; height: 25px; }
+.brandAccent { color: var(--signup-blue); }
+.intro { margin-top: clamp(42px, 7vh, 68px); }
+.intro h1 { margin: 0; font-size: clamp(29px, 3vw, 36px); font-weight: 750; letter-spacing: -.055em; line-height: 1.2; }
+.intro p { margin: 11px 0 0; color: var(--signup-muted); font-size: 14px; line-height: 1.65; }
+.form { display: grid; gap: 18px; margin-top: 31px; }
+.field { display: grid; gap: 8px; }
+.field label { color: var(--signup-ink); font-size: 13px; font-weight: 650; }
+.inputShell { display: flex; min-height: 52px; align-items: center; gap: 11px; border: 1px solid var(--signup-border); border-radius: 10px; padding-inline: 15px 7px; background: #fff; transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease; }
+.inputShell:focus-within { border-color: var(--signup-blue); box-shadow: 0 0 0 3px rgb(47 107 255 / 14%); }
+.inputIcon { flex: none; color: #8994a7; }
+.input { width: 100%; min-width: 0; min-height: 50px; border: 0; outline: 0; background: transparent; color: var(--signup-ink); font: inherit; font-size: 14px; }
+.input::placeholder { color: #929cad; }
+.passwordToggle { display: grid; width: 44px; height: 44px; flex: none; place-items: center; border: 0; border-radius: 8px; background: transparent; color: var(--signup-muted); cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
+.passwordToggle:hover { background: var(--signup-soft); color: var(--signup-blue); }
+.passwordToggle:focus-visible,.submit:focus-visible,.brand:focus-visible,.switchPrompt a:focus-visible { outline: 3px solid rgb(47 107 255 / 38%); outline-offset: 3px; }
+.inputInvalid { border-color: #e4575f; }
+.inputInvalid:focus-within { box-shadow: 0 0 0 3px rgb(228 87 95 / 14%); }
+.errorSlot { min-height: 0; }
+.error { margin: -5px 0 0; color: #b83740; font-size: 12px; line-height: 1.5; }
+.submit { display: flex; min-height: 52px; align-items: center; justify-content: center; gap: 10px; border: 1px solid var(--signup-blue); border-radius: 10px; background: var(--signup-blue); color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease; }
+.submit:hover:not(:disabled) { transform: translateY(-2px); background: #245be0; box-shadow: 0 8px 18px rgb(47 107 255 / 20%); }
+.submit:active:not(:disabled) { transform: translateY(0); }
+.submit:disabled { cursor: wait; opacity: .8; }
+.submitArrow { transition: transform 180ms ease; }
+.submit:hover .submitArrow { transform: translateX(3px); }
+.spinner { animation: spin .9s linear infinite; }
+.switchPrompt { margin: 24px 0 0; color: var(--signup-muted); font-size: 13px; text-align: center; }
+.switchPrompt a { margin-left: 3px; color: var(--signup-blue); font-weight: 700; text-decoration: none; }
+.switchPrompt a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.legal { margin: 21px 0 0; color: var(--signup-muted); font-size: 11px; line-height: 1.6; text-align: center; }
+.formFootnote { position: absolute; inset-inline: 28px; inset-block-end: 22px; margin: 0; color: #8791a2; font-size: 11px; text-align: center; }
+
+.visualPanel { display: grid; min-height: 100svh; align-items: center; padding: clamp(48px, 7vh, 86px) clamp(38px, 6.2vw, 96px); background: var(--signup-soft); }
+.visualContent { width: 100%; max-width: 620px; margin-inline: auto; animation: reveal .44s .06s cubic-bezier(.2,.75,.25,1) both; }
+.visualHeader { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.panelLabel { display: inline-flex; align-items: center; gap: 9px; color: #4265a5; font-size: 10px; font-weight: 800; letter-spacing: .13em; }
+.panelLabel > span { width: 7px; height: 7px; border-radius: 50%; background: var(--signup-blue); }
+.panelIndex { color: #8193b2; font-size: 9px; font-weight: 700; letter-spacing: .08em; }
+.visualCopy { margin-top: clamp(38px, 7vh, 76px); }
+.visualCopy > p { margin: 0 0 13px; color: #4265a5; font-size: 13px; font-weight: 700; }
+.visualCopy h2 { margin: 0; color: var(--signup-ink); font-size: clamp(32px, 3.35vw, 48px); font-weight: 750; letter-spacing: -.065em; line-height: 1.12; }
+.visualCopy > span { display: block; margin-top: 17px; color: #5f6f89; font-size: 14px; line-height: 1.7; }
+.chartPanel { margin-top: clamp(34px, 5vh, 52px); border: 1px solid #d6e2f8; border-radius: 16px; padding: 20px 21px 14px; background: rgb(255 255 255 / 84%); box-shadow: 0 12px 32px rgb(61 100 172 / 7%); }
+.chartHeading { display: flex; align-items: center; justify-content: space-between; }
+.chartHeading > div { display: grid; gap: 4px; }
+.chartHeading > div > span { color: var(--signup-ink); font-size: 13px; font-weight: 750; }
+.chartHeading small { color: var(--signup-muted); font-size: 11px; }
+.chartGlyph { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid #e2eaff; border-radius: 10px; background: #f4f7ff; color: var(--signup-blue); }
+.chartGlyph svg { width: 19px; height: 19px; }
+.marketChart { display: block; width: 100%; height: 170px; margin-top: 12px; overflow: visible; }
+.gridLine { fill: none; stroke: #e6edf9; stroke-width: 1; stroke-dasharray: 3 5; }
+.chartLine { fill: none; stroke: var(--signup-blue); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 900; animation: draw 1.15s .2s ease-out both; }
+.chartArea { fill: #2f6bff; fill-opacity: .07; }
+.chartPoint { fill: #fff; stroke: var(--signup-blue); stroke-width: 2.5; }
+.chartAxis { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid #edf1f8; padding-top: 11px; color: #78859b; font-size: 10px; }
+.chartAxis > span:nth-child(2) { color: #a9bbdf; font-size: 8px; letter-spacing: 3px; }
+.visualFoot { display: flex; align-items: center; gap: 13px; margin-top: 30px; }
+.footMark { display: grid; width: 38px; height: 38px; flex: none; place-items: center; border: 1px solid #d4e1fa; border-radius: 11px; background: #fff; color: var(--signup-blue); }
+.footMark svg { width: 22px; height: 22px; }
+.visualFoot p { margin: 0; color: #334560; font-size: 12px; font-weight: 700; line-height: 1.55; }
+.footRule { width: 1px; height: 32px; margin-inline: auto 3px; background: #d2def4; }
+.footCaption { color: #7788a5; font-size: 10px; line-height: 1.55; }
+
+@keyframes reveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes draw { from { stroke-dashoffset: 900; } to { stroke-dashoffset: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 1040px) {
+  .page { grid-template-columns: minmax(420px, 1fr) minmax(0, .92fr); }
+  .formPanel { padding-inline: clamp(30px, 5vw, 62px); }
+  .visualPanel { padding-inline: clamp(28px, 4vw, 48px); }
+  .chartPanel { padding-inline: 16px; }
+}
+
+@media (max-width: 760px) {
+  .page { display: flex; flex-direction: column; }
+  .formPanel { min-height: auto; padding: 30px 24px 34px; }
+  .formContent { max-width: 430px; }
+  .intro { margin-top: 36px; }
+  .form { gap: 15px; margin-top: 24px; }
+  .formFootnote { display: none; }
+  .visualPanel { min-height: auto; padding: 30px 24px 28px; }
+  .visualContent { max-width: 430px; }
+  .visualCopy { margin-top: 29px; }
+  .visualCopy h2 { font-size: clamp(28px, 7vw, 38px); }
+  .visualCopy > span { margin-top: 10px; font-size: 13px; }
+  .chartPanel { margin-top: 24px; }
+  .marketChart { height: 118px; }
+  .visualFoot { display: none; }
+}
+
+@media (max-width: 420px) {
+  .formPanel { padding: 24px 20px 29px; }
+  .intro { margin-top: 30px; }
+  .intro h1 { font-size: 29px; }
+  .intro p { font-size: 13px; }
+  .form { gap: 14px; }
+  .visualPanel { padding-inline: 20px; }
+  .panelIndex { font-size: 8px; }
+  .chartPanel { padding: 16px 14px 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .formContent,.visualContent,.chartLine,.spinner { animation: none !important; }
+  .inputShell,.passwordToggle,.submit,.submitArrow { transition: none !important; }
+  .submit:hover:not(:disabled) { transform: none; }
+}

@@ -36,9 +36,9 @@ export function AssetCell({ name, symbol, image, href, rank }: { name: string; s
 
 export function TypeBadge({ type }: { type: RwaAssetType }) {
   const config = {
-    stock: { label: "Stock", Icon: BarChart3, tone: "text-sky-700 bg-sky-500/10 border-sky-400/20 dark:text-sky-300" },
-    etf: { label: "ETF", Icon: Layers3, tone: "text-violet-700 bg-violet-500/10 border-violet-400/20 dark:text-violet-300" },
-    commodity: { label: "Commodity", Icon: Gem, tone: "text-amber-800 bg-amber-500/10 border-amber-400/20 dark:text-amber-200" },
+    stock: { label: "Stock", Icon: BarChart3, tone: "text-sky-700 bg-sky-500/10 border-sky-400/20" },
+    etf: { label: "ETF", Icon: Layers3, tone: "text-violet-700 bg-violet-500/10 border-violet-400/20" },
+    commodity: { label: "Commodity", Icon: Gem, tone: "text-amber-800 bg-amber-500/10 border-amber-400/20" },
   }[type];
   const Icon = config.Icon;
   return <span className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-[11px] font-medium ${config.tone}`}><Icon aria-hidden="true" className="size-3" />{config.label}</span>;

@@ -4,6 +4,7 @@ import { db } from "@/db";
 import { userPreferences } from "@/db/schema";
 import {
   DEFAULT_PREFERENCES,
+  LANDING_PAGES,
   isUserPreferences,
   type UserPreferences,
 } from "@/lib/account/preferences";
@@ -31,7 +32,9 @@ function toPreferences(row: typeof userPreferences.$inferSelect): UserPreference
     tableDensity: row.tableDensity as UserPreferences["tableDensity"],
     numberFormat: row.numberFormat as UserPreferences["numberFormat"],
     defaultSort: row.defaultSort as UserPreferences["defaultSort"],
-    landingPage: row.preferredLandingPage as UserPreferences["landingPage"],
+    landingPage: LANDING_PAGES.includes(row.preferredLandingPage as UserPreferences["landingPage"])
+      ? row.preferredLandingPage as UserPreferences["landingPage"]
+      : DEFAULT_PREFERENCES.landingPage,
   };
 }
 

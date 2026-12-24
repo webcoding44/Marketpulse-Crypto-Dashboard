@@ -2,7 +2,7 @@ import type { HTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 export function Card({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("mp-card min-w-0 rounded-[10px] border border-line bg-card", className)} {...rest} />;
+  return <div className={cn("mp-card min-w-0 rounded-[15px] border border-line bg-card", className)} {...rest} />;
 }
 
 interface CardHeaderProps {
@@ -23,7 +23,7 @@ export function CardHeader({ title, subtitle, icon, action, className }: CardHea
           </span>
         )}
         <div className="min-w-0">
-          <h2 className="truncate text-[14px] font-semibold leading-tight text-ink">{title}</h2>
+          <h2 className="truncate text-[15px] font-semibold leading-tight text-ink">{title}</h2>
           {subtitle && <p className="mt-1 truncate text-[12px] text-muted">{subtitle}</p>}
         </div>
       </div>

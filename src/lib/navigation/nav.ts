@@ -1,11 +1,9 @@
-import { ArrowLeftRight, CandlestickChart, Coins, Image as ImageIcon, Landmark, LayoutDashboard, Layers, LifeBuoy, Search, Wallet } from "lucide-react";
+import { ArrowLeftRight, CandlestickChart, Coins, Image as ImageIcon, Landmark, LayoutDashboard, Layers, Wallet } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { NavGroup, NavLeaf } from "@/types";
 
 export const NAV_TOP: (NavLeaf & { icon: LucideIcon })[] = [
   { label: "Overview", href: "/dashboard", icon: LayoutDashboard },
-  { label: "Global Search", href: "/discover", icon: Search },
-  { label: "Help Center", href: "/help", icon: LifeBuoy },
 ];
 
 export const NAV_GROUPS: NavGroup[] = [
@@ -60,7 +58,7 @@ export const CRUMB_LABELS: Record<string, { label: string; href?: string }> = {
   exchanges: { label: "Exchanges", href: "/markets/exchanges" }, derivatives: { label: "Derivatives", href: "/markets/derivatives" },
   defi: { label: "DeFi & On-chain", href: "/defi" }, nfts: { label: "NFT Explorer", href: "/nfts" }, rwa: { label: "Real World Assets", href: "/rwa" },
   "wallet-explorer": { label: "Wallet Explorer", href: "/wallet-explorer" }, treasury: { label: "Treasury", href: "/treasury" },
-  discover: { label: "Global Search", href: "/discover" }, pnl: { label: "Profit & Loss" },
+  pnl: { label: "Profit & Loss" },
   dex: { label: "DEX Markets" }, etfs: { label: "Tokenized ETFs" }, stocks: { label: "Tokenized Stocks" }, commodities: { label: "Tokenized Commodities" },
-  governments: { label: "Government Holdings" }, companies: { label: "Public Companies" }, help: { label: "Help Center" },
+  governments: { label: "Government Holdings" }, companies: { label: "Public Companies" },
 };

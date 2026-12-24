@@ -107,10 +107,10 @@ export function CryptoTable({ coins, pageSize = 10, title, subtitle, compactMode
       ),
     },
     { key: "price", header: "Price", align: "right", sort: (c) => c.price, className: "font-semibold tabular-nums text-ink", render: (c) => formatPrice(c.price) },
-    { key: "c1h", header: "1h", align: "right", hideOnMobile: true, sort: (c) => c.c1h, render: (c) => <PriceChangeIndicator value={c.c1h} /> },
+    { key: "c1h", header: "1h", align: "right", sort: (c) => c.c1h, render: (c) => <PriceChangeIndicator value={c.c1h} /> },
     { key: "c24h", header: "24h", align: "right", sort: (c) => c.c24h, render: (c) => <PriceChangeIndicator value={c.c24h} /> },
-    { key: "c7d", header: "7d", align: "right", hideOnMobile: true, sort: (c) => c.c7d, render: (c) => <PriceChangeIndicator value={c.c7d} /> },
-    { key: "volume", header: "24h Volume", align: "right", hideBelowXL: true, sort: (c) => c.volume, className: "tabular-nums text-ink", render: (c) => formatMetric(c.volume) },
+    { key: "c7d", header: "7d", align: "right", sort: (c) => c.c7d, render: (c) => <PriceChangeIndicator value={c.c7d} /> },
+    { key: "volume", header: "24h Volume", align: "right", sort: (c) => c.volume, className: "tabular-nums text-ink", render: (c) => formatMetric(c.volume) },
     { key: "mcap", header: "Market Cap", align: "right", sort: (c) => c.marketCap, className: "tabular-nums text-ink", render: (c) => formatMetric(c.marketCap) },
     ...(compactMode
       ? []
@@ -141,7 +141,6 @@ export function CryptoTable({ coins, pageSize = 10, title, subtitle, compactMode
       key: "chart",
       header: "Last 7 Days",
       align: "right",
-      hideBelowXL: true,
       render: (c) => (
         <span className="inline-flex justify-end">
           <SparklinePlaceholder data={c.spark} positive={c.c7d >= 0} width={112} height={36} />
@@ -161,7 +160,7 @@ export function CryptoTable({ coins, pageSize = 10, title, subtitle, compactMode
   ];
 
   return (
-    <Card className="overflow-hidden">
+    <Card className="market-page overflow-hidden">
       {title && (
         <CardHeader
           title={title}

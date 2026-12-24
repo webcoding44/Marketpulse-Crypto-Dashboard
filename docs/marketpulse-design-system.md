@@ -28,9 +28,9 @@ Use the existing Inter/system sans stack. Use sentence case for headings, compac
 ## Layout and component architecture
 
 - The fixed sidebar and its existing mobile drawer behavior remain outside the workspace skin.
-- The top bar holds breadcrumbs and global search in one compact row.
+- The top bar holds breadcrumbs beside the mobile navigation control.
 - Section navigation uses a quiet underline state instead of a raised segmented pill.
-- Shared `Card`, `CardHeader`, `PageHeader`, and `DataTable` components set the visual baseline for markets, exchanges, derivatives, DeFi, NFTs, RWA, help, and discovery routes.
+- Shared `Card`, `CardHeader`, `PageHeader`, and `DataTable` components set the visual baseline for markets, exchanges, derivatives, DeFi, NFTs, RWA, and discovery routes.
 - Overview follows the information flow: market tape → chart desk → leaders → asset table → movers → sectors and venues → on-chain and broad assets.
 - Market metrics are grouped in one tape; chart and market composition sit in a two-column analytical desk; category composition, venue tables, ranking lists, and RWA rows use data-specific layouts.
 - Existing CoinGecko services, cache policies, response types, and calculations remain the source of truth.

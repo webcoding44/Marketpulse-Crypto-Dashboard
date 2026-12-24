@@ -27,7 +27,7 @@ export function Modal({ open, onClose, title, description, children, footer }: M
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-[100] flex items-end justify-center p-0 sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label={title}>
-      <div className="cv-fade absolute inset-0 bg-[var(--overlay)] backdrop-blur-[2px]" onClick={onClose} />
+      <div className="cv-fade absolute inset-0 bg-[var(--overlay)]" onClick={onClose} />
       <div className="cv-pop relative flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl border border-line bg-card shadow-pop sm:rounded-2xl">
         <div className="flex items-start justify-between gap-4 border-b border-line px-6 py-4">
           <div>

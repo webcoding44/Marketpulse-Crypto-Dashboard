@@ -37,7 +37,6 @@ The goal of this project is to showcase a production-style dashboard UI with cle
   - **DeFi & On-chain**: DeFi Overview, DEX Pools, Tokens
   - **NFT Explorer**
   - **Real World Assets**
-- 🔎 **Global Search**: find coins, tokens, pools and exchanges quickly (`Ctrl + K`)
 - 🌙 **Modern Dark UI**: gradient cards, glass-like panels, smooth transitions
 - 📱 **Fully Responsive**: optimized for desktop, tablet and mobile
 - ⚡ **Fast & Optimized**: powered by Next.js rendering and data fetching

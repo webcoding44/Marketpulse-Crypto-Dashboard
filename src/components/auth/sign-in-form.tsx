@@ -39,7 +39,7 @@ export function SignInForm({ mode = "sign-in" }: { mode?: "sign-in" | "create-ac
         const response = await fetch("/api/account/preferences", { cache: "no-store" });
         if (response.ok) {
           const preferences = await response.json() as { landingPage?: string };
-          if (["/dashboard", "/markets", "/discover"].includes(preferences.landingPage ?? "")) destination = preferences.landingPage!;
+          if (["/dashboard", "/markets"].includes(preferences.landingPage ?? "")) destination = preferences.landingPage!;
         }
       } catch {}
       router.replace(destination);

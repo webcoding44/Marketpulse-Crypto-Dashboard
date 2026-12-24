@@ -6,7 +6,7 @@ type Variant = "primary" | "secondary" | "ghost" | "soft" | "danger" | "onPrimar
 type Size = "xs" | "sm" | "md" | "lg";
 
 const VARIANTS: Record<Variant, string> = {
-  primary: "bg-primary text-white hover:bg-primary-hover shadow-sm shadow-primary/15",
+  primary: "bg-primary text-white hover:bg-primary-hover",
   secondary: "bg-card text-ink border border-line hover:bg-soft",
   ghost: "text-muted hover:bg-soft hover:text-ink",
   soft: "bg-primary-soft text-primary hover:brightness-95",
@@ -31,7 +31,7 @@ interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 export function Button({ variant = "secondary", size = "md", href, icon, iconRight, block, className, children, ...rest }: Props) {
   const cls = cn(
-        "inline-flex shrink-0 items-center justify-center whitespace-nowrap font-medium transition-all duration-150 ease-out active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/25 focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50",
+    "inline-flex shrink-0 items-center justify-center whitespace-nowrap font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 ease-out active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/25 focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:pointer-events-none disabled:opacity-50",
     VARIANTS[variant],
     SIZES[size],
     block && "w-full",
@@ -70,7 +70,7 @@ export function IconButton({
       aria-label={label}
       title={label}
       className={cn(
-        "inline-flex size-9 shrink-0 items-center justify-center rounded-xl border border-line bg-card text-muted transition-all duration-150 hover:border-primary/20 hover:bg-soft hover:text-ink active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/25 focus-visible:ring-offset-2 focus-visible:ring-offset-card",
+        "inline-flex size-11 shrink-0 items-center justify-center rounded-xl border border-line bg-card text-muted transition-[color,background-color,border-color,box-shadow,transform] duration-200 hover:border-primary/20 hover:bg-soft hover:text-primary active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/25 focus-visible:ring-offset-2 focus-visible:ring-offset-card",
         className,
       )}
       {...rest}

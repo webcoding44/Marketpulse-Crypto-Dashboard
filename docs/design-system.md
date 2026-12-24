@@ -24,7 +24,7 @@ The shared application shell is used by the routes below unless otherwise noted.
 | Real-world assets | `/rwa`, `/rwa/[id]`, `/rwa/stocks`, `/rwa/commodities`, `/rwa/etfs` |
 | Treasury | `/treasury`, `/treasury/[id]`, `/treasury/companies`, `/treasury/governments` |
 | Wallet explorer | `/wallet-explorer`, `/wallet-explorer/holdings`, `/wallet-explorer/pnl`, `/wallet-explorer/transactions`, `/wallet-explorer/transfers` |
-| Discover and help | `/discover`, `/discover/categories`, `/discover/coins`, `/discover/exchanges`, `/discover/pools`, `/discover/tokens`, `/help` |
+| Discover | `/discover/categories`, `/discover/coins`, `/discover/exchanges`, `/discover/pools`, `/discover/tokens` |
 | Portfolio | `/portfolio/[[...path]]` |
 
 ## Tokens

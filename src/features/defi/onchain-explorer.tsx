@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Activity, ArrowRight, Droplets, Flame, TriangleAlert } from "lucide-react";
 import { Card, CardHeader } from "@/components/ui/card";
+import { EmptyState } from "@/components/ui/empty-state";
 import { PageHeader } from "@/components/layout/page-header";
 import { MetricCard } from "@/components/shared/metric-card";
 import { DataTable, type Column } from "@/components/shared/data-table";
@@ -14,7 +16,7 @@ import { SearchInput } from "@/components/shared/search-input";
 import { formatNumber, formatPrice, shortAddress, usdCompact } from "@/lib/utils";
 import type { GlobalDefiData, OnchainDex, OnchainNetwork, OnchainPool, PoolSort, RecentlyUpdatedToken, OnchainTokenMarket, PoolView } from "@/lib/coingecko/onchain-types";
 import { NetworkSelector } from "@/features/defi/network-selector";
-import { networkOptions } from "@/features/defi/network-options";
+import { networkOptions, type NetworkOption } from "@/features/defi/network-options";
 import { DefiTabs } from "@/features/defi/defi-tabs";
 
 type QueryParams = Record<string, string | string[] | undefined>;
@@ -43,7 +45,13 @@ function DebouncedPoolSearch({ initialValue }: { initialValue: string }) {
   return <SearchInput value={value} onChange={setValue} placeholder="Search pair, token, symbol or contract" className="w-full sm:w-[360px]" />;
 }
 
-function PoolTable({ pools }: { pools: OnchainPool[] }) {
+function NetworkMark({ network }: { network: NetworkOption }) {
+  return <span className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line bg-soft text-xs font-bold" style={{ color: network.color }}>
+    {network.imageUrl ? <Image src={network.imageUrl} alt="" width={36} height={36} unoptimized className="size-full object-contain" /> : network.label.slice(0, 2).toUpperCase()}
+  </span>;
+}
+
+function PoolTable({ pools, compactEmpty = false, emptyTitle = "No pools available", emptyDescription = "CoinGecko returned no pools for this selection." }: { pools: OnchainPool[]; compactEmpty?: boolean; emptyTitle?: string; emptyDescription?: string }) {
   const columns: Column<OnchainPool>[] = [
     { key: "pool", header: "Pool", sticky: true, sort: (pool) => pool.name, render: (pool) => <Link href={detailHref(pool.networkId, pool.address)} className="flex min-w-48 items-center gap-2.5 hover:text-primary"><span className="flex -space-x-2"><CoinLogo symbol={(pool.baseTokenSymbol ?? "?").toUpperCase()} color="#627EEA" image={pool.baseTokenImage} size={28} /><CoinLogo symbol={(pool.quoteTokenSymbol ?? "?").toUpperCase()} color="#2775CA" image={pool.quoteTokenImage} size={28} /></span><span className="min-w-0"><span className="block truncate font-semibold text-ink">{pool.name}</span><span className="text-[11px] text-muted">{pool.dexName ?? "Unknown DEX"}</span></span></Link> },
     { key: "net", header: "Network", sort: (pool) => pool.networkName ?? pool.networkId, render: (pool) => <span className="text-ink">{pool.networkName ?? (pool.networkId || "—")}</span> },
@@ -56,7 +64,8 @@ function PoolTable({ pools }: { pools: OnchainPool[] }) {
     { key: "mcap", header: "Market Cap", align: "right", sort: (pool) => pool.marketCapUsd ?? -Infinity, className: "tabular-nums", render: (pool) => valueOrDash(pool.marketCapUsd, usdCompact) },
     { key: "created", header: "Created", align: "right", sort: (pool) => pool.createdAt ?? "", className: "whitespace-nowrap text-muted", render: (pool) => pool.createdAt ? new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(pool.createdAt)) : "—" },
   ];
-  return <DataTable columns={columns} rows={pools} rowKey={(pool) => pool.id} minWidth={1350} emptyTitle="No pools available" emptyDescription="CoinGecko returned no pools for this selection." />;
+  if (compactEmpty && pools.length === 0) return <div className="defi-pool-empty"><EmptyState icon={<Droplets />} title={emptyTitle} description={emptyDescription} /></div>;
+  return <DataTable columns={columns} rows={pools} rowKey={(pool) => pool.id} minWidth={1350} emptyTitle={emptyTitle} emptyDescription={emptyDescription} />;
 }
 
 function Pager({ page, pools, pathname, query }: { page: number; pools: OnchainPool[]; pathname: string; query: URLSearchParams }) {
@@ -91,13 +100,13 @@ export function PoolsExplorer({ networks, selectedId, selectedNetwork, pools, de
 export function DefiOverviewLive({ global, networks, trendingPools, newPools, networksUnavailable = false, errorMessages }: { global: GlobalDefiData | null; networks: OnchainNetwork[]; trendingPools: OnchainPool[]; newPools: OnchainPool[]; networksUnavailable?: boolean; errorMessages?: string[] }) {
   const options = networkOptions(networks);
   const formatUsd = (value: number | null) => value === null ? "—" : usdCompact(value);
-  return <div className="space-y-6">
+  return <div className="defi-overview-page space-y-6">
     <DefiTabs active="overview" />
     <PageHeader title="DeFi Overview" description="Global DeFi market indicators and real onchain pool activity across supported networks." actions={<Link href="/defi/pools" className="inline-flex h-9 items-center gap-2 rounded-xl bg-primary px-4 text-sm font-medium text-white">Explore DEX pools <ArrowRight className="size-4" /></Link>} />
     {errorMessages?.map((message) => <p key={message} role="status" className="rounded-xl border border-warning/30 bg-warning-soft px-4 py-3 text-sm text-ink">{message}</p>)}
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3"><MetricCard label="DeFi Market Cap" value={formatUsd(global?.defiMarketCap ?? null)} icon={<Droplets />} hint="Market capitalization · not TVL" /><MetricCard label="Trading Volume 24h" value={formatUsd(global?.tradingVolume24h ?? null)} icon={<Activity />} /><MetricCard label="DeFi Dominance" value={global?.defiDominance == null ? "—" : `${global.defiDominance.toFixed(2)}%`} icon={<Flame />} /><MetricCard label="DeFi / ETH Ratio" value={global?.defiToEthRatio == null ? "—" : global.defiToEthRatio.toFixed(4)} icon={<Activity />} /><MetricCard label="Leading DeFi Asset" value={global?.topCoinName ?? "—"} icon={<Droplets />} hint={global?.topCoinDefiDominance == null ? undefined : `${global.topCoinDefiDominance.toFixed(2)}% of DeFi market cap`} /><MetricCard label="Supported Networks" value={networksUnavailable ? "—" : formatNumber(networks.length)} icon={<ArrowRight />} hint={networksUnavailable ? "Network list unavailable" : "From CoinGecko networks list"} /></div>
-    <Card><CardHeader title="Supported Networks" subtitle={`${networks.length} networks returned by CoinGecko`} /><div className="grid grid-cols-1 gap-3 p-5 sm:grid-cols-2 xl:grid-cols-4">{options.map((network) => <Link key={network.id} href={`/defi/pools?network=${encodeURIComponent(network.id)}`} className="flex items-center justify-between rounded-xl border border-line p-3 transition-colors hover:border-primary/30 hover:bg-soft"><span className="flex items-center gap-3"><span className="flex size-9 items-center justify-center rounded-xl bg-soft text-xs font-bold" style={{ color: network.color }}>{network.label.slice(0, 2).toUpperCase()}</span><span><span className="block text-sm font-semibold text-ink">{network.label}</span><span className="block text-[11px] text-muted">ID: {network.id}</span></span></span><ArrowRight className="size-4 text-muted" /></Link>)}</div><details className="border-t border-line px-5 py-4"><summary className="cursor-pointer text-sm font-medium text-primary">View all {networks.length} networks returned by the API</summary><div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-4">{networks.map((network) => <Link key={network.id} href={`/defi/pools?network=${encodeURIComponent(network.id)}`} className="rounded-lg px-2 py-2 text-sm hover:bg-soft"><span className="block font-medium text-ink">{network.name}</span><span className="font-mono text-[11px] text-muted">{network.id}</span></Link>)}</div></details></Card>
-    <div className="grid grid-cols-1 gap-6 xl:grid-cols-2"><Card className="overflow-hidden"><CardHeader title="Trending Pools" subtitle="CoinGecko cross-network trending order" icon={<Flame />} action={<Link href="/defi/pools" className="text-xs font-medium text-primary">View all</Link>} /><PoolTable pools={trendingPools.slice(0, 6)} /></Card><Card className="overflow-hidden"><CardHeader title="New Pools" subtitle="Recently created according to provider timestamps" icon={<Droplets />} action={<Link href="/defi/pools?view=new" className="text-xs font-medium text-primary">View all</Link>} /><PoolTable pools={newPools.slice(0, 6)} /></Card></div>
+    <Card><CardHeader title="Supported Networks" subtitle={`${networks.length} networks returned by CoinGecko`} /><div className="grid grid-cols-1 gap-3 p-5 sm:grid-cols-2 xl:grid-cols-4">{options.map((network) => <Link key={network.id} href={`/defi/pools?network=${encodeURIComponent(network.id)}`} className="flex min-w-0 items-center justify-between gap-3 rounded-xl border border-line bg-card p-3 transition-[border-color,background-color] duration-200 hover:border-border-strong hover:bg-soft"><span className="flex min-w-0 items-center gap-3"><NetworkMark network={network} /><span className="min-w-0"><span className="block truncate text-sm font-semibold text-ink">{network.label}</span><span title={network.id} className="block truncate text-[11px] text-muted">ID: {network.id}</span></span></span><ArrowRight className="size-4 shrink-0 text-muted" /></Link>)}</div><details className="border-t border-line px-5 py-4"><summary className="cursor-pointer text-sm font-medium text-primary">View all {networks.length} networks returned by the API</summary><div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-4">{networks.map((network) => <Link key={network.id} href={`/defi/pools?network=${encodeURIComponent(network.id)}`} className="min-w-0 rounded-lg px-2 py-2 text-sm transition-colors hover:bg-soft"><span className="block truncate font-medium text-ink">{network.name}</span><span title={network.id} className="block truncate font-mono text-[11px] text-muted">{network.id}</span></Link>)}</div></details></Card>
+    <div className="grid min-w-0 grid-cols-1 gap-6 xl:grid-cols-2"><Card className="min-w-0 overflow-hidden"><CardHeader title="Trending Pools" subtitle="CoinGecko cross-network trending order" icon={<Flame />} action={<Link href="/defi/pools" className="text-xs font-medium text-primary">View all</Link>} /><PoolTable pools={trendingPools.slice(0, 6)} compactEmpty emptyTitle="No trending pool data" emptyDescription="CoinGecko returned no trending pools for this overview." /></Card><Card className="min-w-0 overflow-hidden"><CardHeader title="New Pools" subtitle="Recently created according to provider timestamps" icon={<Droplets />} action={<Link href="/defi/pools?view=new" className="text-xs font-medium text-primary">View all</Link>} /><PoolTable pools={newPools.slice(0, 6)} compactEmpty emptyTitle="No new pool data" emptyDescription="CoinGecko returned no recently created pools for this overview." /></Card></div>
     <p className="text-xs text-muted">Onchain data powered by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer" className="text-primary hover:underline">CoinGecko / GeckoTerminal</a>. DeFi market capitalization and trading volume are not TVL.</p>
   </div>;
 }

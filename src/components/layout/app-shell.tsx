@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Suspense, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
@@ -27,7 +27,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const sidebarCollapsed = useSyncExternalStore(subscribeSidebarPreference, getSidebarPreference, getServerSidebarPreference);
   const pathname = usePathname();
   const sampleDataPrefixes = [
-    "/discover", "/wallet-explorer", "/portfolio", "/treasury",
+    "/discover/categories", "/discover/coins", "/discover/exchanges", "/discover/pools", "/discover/tokens",
+    "/wallet-explorer", "/portfolio", "/treasury",
     "/markets/compare", "/defi/dex", "/defi/networks", "/defi/screener",
     "/defi/transactions", "/defi/pools/new", "/defi/pools/trending",
   ];
@@ -104,10 +105,11 @@ export function AppShell({ children }: { children: ReactNode }) {
           {children}
         </main>
         <footer className="border-t border-line/70 px-4 py-5 text-center text-xs leading-5 text-muted sm:px-6 lg:px-8">
-          © 2026 MarketPulse{process.env.NODE_ENV !== "production" && " · Preview environment; some sections use sample data."}
+          Â© 2026 MarketPulse{process.env.NODE_ENV !== "production" && " Â· Preview environment; some sections use sample data."}
         </footer>
       </div>
     </div>
     </UserPreferencesProvider>
   );
 }
+

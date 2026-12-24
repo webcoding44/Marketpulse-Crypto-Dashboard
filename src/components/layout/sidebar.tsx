@@ -25,7 +25,7 @@ export function Sidebar({ onNavigate, onClose, collapsed = false, onToggleCollap
   const isOpen = (id: string) => overrides[id] ?? activeGroup?.id === id;
 
   return (
-    <div className={cn("sidebar-surface sidebar-adaptive flex h-full flex-col", collapsed && "sidebar-collapsed")}>
+    <div className={cn("sidebar-surface sidebar-adaptive flex h-full min-h-0 flex-col", collapsed && "sidebar-collapsed")}>
       <div className={`sidebar-brand relative flex h-[76px] shrink-0 items-center ${collapsed ? "justify-center px-2" : "justify-between px-5"}`}>
         <Logo compact={collapsed} />
         {onToggleCollapse && <button type="button" onClick={onToggleCollapse} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} title={collapsed ? "Expand sidebar" : "Collapse sidebar"} className={`sidebar-chevron hidden size-8 items-center justify-center rounded-lg md:flex ${collapsed ? "absolute right-1 top-1 size-6" : ""}`}>
@@ -38,7 +38,7 @@ export function Sidebar({ onNavigate, onClose, collapsed = false, onToggleCollap
         )}
       </div>
 
-      <nav aria-label="Primary" className="flex-1 overflow-y-auto px-3 pb-4">
+      <nav aria-label="Primary" className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-4">
         {/* <SectionLabel>Main Menu</SectionLabel> */}
         <ul className={`space-y-1 ${collapsed ? "pt-2" : ""}`}>
           {NAV_TOP.map((item) => {

@@ -1,6 +1,5 @@
-import { AuthLayout } from "@/components/auth/auth-layout";
-import { SignInForm } from "@/components/auth/sign-in-form";
+import { CreateAccountExperience } from "@/components/auth/create-account-experience";
 
 export default function CreateAccountPage() {
-  return <AuthLayout><SignInForm mode="create-account" /></AuthLayout>;
+  return <CreateAccountExperience />;
 }

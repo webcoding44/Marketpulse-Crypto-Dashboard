@@ -21,7 +21,7 @@ const DOTS: Record<Tone, string> = {
 
 export function StatusBadge({ tone = "neutral", dot, children, className }: { tone?: Tone; dot?: boolean; children: ReactNode; className?: string }) {
   return (
-    <span className={cn("inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-0.5 text-[11px] font-semibold", TONES[tone], className)}>
+    <span className={cn("inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1 text-[11px] font-semibold", TONES[tone], className)}>
       {dot && <span className={cn("size-1.5 rounded-full", DOTS[tone])} />}
       {children}
     </span>

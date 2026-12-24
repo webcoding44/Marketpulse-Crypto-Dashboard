@@ -24,6 +24,7 @@ interface Props {
   width?: number | string;
   className?: string;
   ariaLabel?: string;
+  locale?: string;
 }
 
 interface HoverValue { label: string; value: string; left: number; top: number }
@@ -46,10 +47,19 @@ function resolveColor(host: HTMLElement, color: string) {
   return variable ? getComputedStyle(host).getPropertyValue(variable).trim() || color : color;
 }
 
-function formatTime(time: Time) {
-  if (typeof time === "number") return new Date(time * 1000).toLocaleString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "UTC" });
+function formatTime(time: Time, locale: string) {
+  if (typeof time === "number") return new Date(time * 1000).toLocaleString(locale, { month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "UTC" });
   if (typeof time === "string") return time;
-  return `${time.year}-${String(time.month).padStart(2, "0")}-${String(time.day).padStart(2, "0")}`;
+  return new Date(Date.UTC(time.year, time.month - 1, time.day)).toLocaleDateString(locale, { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+}
+
+function formatAxisTime(time: Time, locale: string) {
+  if (typeof time === "string") {
+    const parsed = new Date(`${time}T00:00:00Z`);
+    return Number.isNaN(parsed.valueOf()) ? time : parsed.toLocaleDateString(locale, { month: "short", day: "numeric", timeZone: "UTC" });
+  }
+  const date = typeof time === "number" ? new Date(time * 1000) : new Date(Date.UTC(time.year, time.month - 1, time.day));
+  return date.toLocaleDateString(locale, { month: "short", day: "numeric", timeZone: "UTC" });
 }
 
 const defaultFormat = (value: number) => new Intl.NumberFormat("en-US", { notation: Math.abs(value) >= 1_000_000 ? "compact" : "standard", maximumFractionDigits: Math.abs(value) < 1 ? 6 : 2 }).format(value);
@@ -69,6 +79,7 @@ export function LightweightChart({
   width,
   className,
   ariaLabel = "Interactive financial chart",
+  locale = "en-US",
 }: Props) {
   const { resolvedTheme } = useTheme();
   const descriptionId = useId();
@@ -97,7 +108,7 @@ export function LightweightChart({
       grid: { vertLines: { color: showScales ? colors.line : "transparent", style: 2 }, horzLines: { color: showScales ? colors.line : "transparent", style: 2 } },
       rightPriceScale: { visible: showScales, borderVisible: false, scaleMargins: { top: 0.12, bottom: 0.12 } },
       leftPriceScale: { visible: false, borderVisible: false },
-      timeScale: { visible: showScales, borderVisible: false, timeVisible: true, secondsVisible: false, rightOffset: 1, minBarSpacing: 2 },
+      timeScale: { visible: showScales, borderVisible: false, timeVisible: true, secondsVisible: false, rightOffset: 1, minBarSpacing: 2, tickMarkFormatter: (time: Time) => formatAxisTime(time, locale) },
       crosshair: {
         mode: showTooltip ? CrosshairMode.Normal : CrosshairMode.Hidden,
         vertLine: { color: colors.primary, width: 1, style: 2, labelBackgroundColor: colors.primary },
@@ -105,7 +116,7 @@ export function LightweightChart({
       },
       handleScroll: showScales,
       handleScale: showScales,
-      localization: { priceFormatter: formatValue },
+      localization: { locale, priceFormatter: formatValue },
     });
 
     let series: ISeriesApi<SeriesType, Time>;
@@ -141,7 +152,7 @@ export function LightweightChart({
       }
       const value = "close" in item ? item.close : item.value;
       setHover({
-        label: formatTime(event.time),
+        label: formatTime(event.time, locale),
         value: formatValue(value),
         left: Math.max(8, Math.min(event.point.x + 12, host.clientWidth - 176)),
         top: Math.max(8, Math.min(event.point.y + 12, height - 58)),
@@ -156,7 +167,7 @@ export function LightweightChart({
       chartRef.current = null;
       seriesRef.current = null;
     };
-  }, [kind, height, showScales, showTooltip, color, formatValue]);
+  }, [kind, height, showScales, showTooltip, color, formatValue, locale]);
 
   useEffect(() => {
     const chart = chartRef.current;
@@ -168,13 +179,13 @@ export function LightweightChart({
       layout: { background: { type: ColorType.Solid, color: colors.card }, textColor: colors.ink },
       grid: { vertLines: { color: showScales ? colors.line : "transparent", style: 2 }, horzLines: { color: showScales ? colors.line : "transparent", style: 2 } },
       crosshair: { vertLine: { color: colors.primary, labelBackgroundColor: colors.primary }, horzLine: { color: colors.primary, labelBackgroundColor: colors.primary } },
-      localization: { priceFormatter: formatValue },
+      localization: { locale, priceFormatter: formatValue },
     });
     const seriesColor = color ? resolveColor(host, color) : colors.primary;
     if (kind === "candles") series.applyOptions({ upColor: colors.success, downColor: colors.danger, wickUpColor: colors.success, wickDownColor: colors.danger } as never);
     else if (kind === "area") series.applyOptions({ lineColor: seriesColor, topColor: `${seriesColor}22`, bottomColor: `${seriesColor}00` } as never);
     else if (kind === "line" || kind === "histogram") series.applyOptions({ color: seriesColor } as never);
-  }, [resolvedTheme, kind, color, formatValue, showScales]);
+  }, [resolvedTheme, kind, color, formatValue, showScales, locale]);
 
   useEffect(() => {
     const series = seriesRef.current;

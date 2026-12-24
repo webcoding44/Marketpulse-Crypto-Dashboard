@@ -4,7 +4,7 @@ export const TIMEFRAMES = ["1H", "24H", "7D", "30D"] as const;
 export const TABLE_DENSITIES = ["comfortable", "compact"] as const;
 export const NUMBER_FORMATS = ["compact", "full"] as const;
 export const MARKET_SORTS = ["market_cap_desc", "volume_desc", "change_desc", "price_desc"] as const;
-export const LANDING_PAGES = ["/dashboard", "/markets", "/discover"] as const;
+export const LANDING_PAGES = ["/dashboard", "/markets"] as const;
 
 export type CurrencyPreference = (typeof CURRENCIES)[number];
 export type ThemePreference = (typeof THEMES)[number];
@@ -26,7 +26,7 @@ export interface UserPreferences {
 
 export const DEFAULT_PREFERENCES: UserPreferences = {
   currency: "USD",
-  theme: "system",
+  theme: "light",
   defaultTimeframe: "24H",
   tableDensity: "comfortable",
   numberFormat: "compact",
