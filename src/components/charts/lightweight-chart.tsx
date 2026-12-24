@@ -33,18 +33,28 @@ function palette(host: HTMLElement) {
   const css = getComputedStyle(host);
   const read = (token: string) => css.getPropertyValue(token).trim();
   return {
-    card: read("--surface"),
-    ink: read("--text-muted"),
-    line: read("--border"),
-    primary: read("--brand-blue"),
+    // Lightweight Charts paints to canvas and cannot resolve CSS var() values.
+    // Read the concrete tokens here rather than aliases like --surface, which
+    // can return the literal string "var(--surface-1)" and trigger its own
+    // light/dark fallback palette.
+    card: read("--surface-1"),
+    ink: read("--text-secondary"),
+    line: read("--border-default"),
+    primary: read("--accent-primary"),
     success: read("--positive"),
     danger: read("--negative"),
   };
 }
 
 function resolveColor(host: HTMLElement, color: string) {
-  const variable = color.match(/^var\((--[^)]+)\)$/)?.[1];
-  return variable ? getComputedStyle(host).getPropertyValue(variable).trim() || color : color;
+  const css = getComputedStyle(host);
+  let resolved = color.trim();
+  for (let depth = 0; depth < 8; depth += 1) {
+    const variable = resolved.match(/^var\((--[\w-]+)(?:,\s*([^)]+))?\)$/);
+    if (!variable) break;
+    resolved = css.getPropertyValue(variable[1]).trim() || variable[2]?.trim() || resolved;
+  }
+  return resolved;
 }
 
 function formatTime(time: Time, locale: string) {
